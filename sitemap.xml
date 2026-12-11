@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://cashfather.games/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <image:image><image:loc>https://cashfather.games/img/paylasim.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cashfather.games/img/masa.webp</image:loc></image:image>
+    <image:image><image:loc>https://cashfather.games/img/gece.webp</image:loc></image:image>
+    <image:image><image:loc>https://cashfather.games/img/karnaval.webp</image:loc></image:image>
+    <image:image><image:loc>https://cashfather.games/img/sehir.webp</image:loc></image:image>
+    <image:image><image:loc>https://cashfather.games/img/kartlar.webp</image:loc></image:image>
+    <image:image><image:loc>https://cashfather.games/img/final.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://cashfather.games/img/fragman-kapak.webp</video:thumbnail_loc>
+      <video:title>CASH FATHER - Trailer</video:title>
+      <video:description>One-minute trailer of CASH FATHER, a mafia-themed property board game across the world's cities for 2 to 8 players.</video:description>
+      <video:content_loc>https://cashfather.games/video/cash-father-trailer.mp4</video:content_loc>
+      <video:duration>57</video:duration>
+      <video:publication_date>2026-12-11</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://cashfather.games/img/oynanis-kapak.webp</video:thumbnail_loc>
+      <video:title>CASH FATHER - Gameplay</video:title>
+      <video:description>Four minutes at the CASH FATHER table: carnival towns, buying and building, missiles, air strikes, bankruptcy and the table at night.</video:description>
+      <video:content_loc>https://cashfather.games/video/cash-father-gameplay.mp4</video:content_loc>
+      <video:duration>253</video:duration>
+      <video:publication_date>2026-12-11</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://cashfather.games/gizlilik.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+</urlset>
