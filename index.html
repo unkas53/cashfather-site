@@ -16,13 +16,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 
 <header class="bar">
   <a class="bar-logo" href="#top"><img src="img/favicon.png" alt="" width="32" height="32"><span>CASH FATHER</span></a>
   <nav class="bar-links">
+    <a href="#video"><span class="tr">Video</span><span class="en">Videos</span></a>
     <a href="#oyun"><span class="tr">Oyun</span><span class="en">Game</span></a>
     <a href="#gece"><span class="tr">Gece</span><span class="en">Night</span></a>
     <a href="#resimler"><span class="tr">Resimler</span><span class="en">Screenshots</span></a>
@@ -74,6 +75,27 @@
       <span class="en">Istanbul ◆ Cairo ◆ Marrakesh ◆ Tunis ◆ Rio de Janeiro ◆ Buenos Aires ◆ Lima ◆ Bangkok ◆ Hanoi ◆ Singapore ◆ Prague ◆ Vienna ◆ Barcelona ◆ Rome ◆ Beijing ◆ Seoul ◆ Tokyo ◆ Paris ◆ London ◆ New York ◆&nbsp;</span>
     </div>
   </div>
+
+  <section class="videos" id="video">
+    <p class="eyebrow reveal"><span class="tr">İzle</span><span class="en">Watch</span></p>
+    <h2 class="reveal"><span class="tr">Masayı iş başında gör</span><span class="en">See the table at work</span></h2>
+    <div class="video-grid">
+      <figure class="video-main reveal">
+        <div class="video-box">
+          <video playsinline preload="none" poster="img/fragman-kapak.webp" src="video/cash-father-trailer.mp4"></video>
+          <button class="play" type="button" aria-label="Oynat / Play"><span></span></button>
+        </div>
+        <figcaption><b><span class="tr">Fragman</span><span class="en">Trailer</span></b> · <span class="tr">1 dakika</span><span class="en">1 minute</span></figcaption>
+      </figure>
+      <figure class="video-side reveal" style="--d:.12s">
+        <div class="video-box">
+          <video playsinline preload="none" poster="img/oynanis-kapak.webp" src="video/cash-father-gameplay.mp4"></video>
+          <button class="play" type="button" aria-label="Oynat / Play"><span></span></button>
+        </div>
+        <figcaption><b><span class="tr">Oynanış</span><span class="en">Gameplay</span></b> · <span class="tr">4 dakika, kesintisiz masa</span><span class="en">4 minutes at the table</span></figcaption>
+      </figure>
+    </div>
+  </section>
 
   <section class="features" id="oyun">
     <p class="eyebrow reveal"><span class="tr">Oyun</span><span class="en">The game</span></p>
@@ -156,6 +178,6 @@
 </footer>
 
 <div class="viewer" hidden><button class="viewer-prev" type="button" aria-label="Önceki">‹</button><img alt=""><button class="viewer-next" type="button" aria-label="Sonraki">›</button><button class="viewer-close" type="button" aria-label="Kapat">×</button></div>
-<script src="main.js?v=4"></script>
+<script src="main.js?v=6"></script>
 </body>
 </html>

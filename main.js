@@ -142,6 +142,20 @@
     once.observe(box);
   });
 
+  // ---------- The videos: the gold key starts one; only one plays at a time. ----------
+  var videos = $$(".video-box video");
+  videos.forEach(function (video) {
+    var box = video.parentElement, key = box.querySelector(".play");
+    // The controls come with the first play, so the poster is seen whole until then.
+    if (key) key.addEventListener("click", function () { video.controls = true; video.play(); });
+    video.addEventListener("play", function () {
+      box.classList.add("playing");
+      videos.forEach(function (other) { if (other !== video) other.pause(); });
+    });
+    video.addEventListener("pause", function () { if (video.currentTime === 0) box.classList.remove("playing"); });
+    video.addEventListener("ended", function () { box.classList.remove("playing"); });
+  });
+
   // ---------- Gold coins and banknotes falling through the office. ----------
   var canvas = document.querySelector(".hero-rain");
   if (canvas && !still && canvas.getContext) {
