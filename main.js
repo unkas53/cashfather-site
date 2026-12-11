@@ -9,15 +9,28 @@
   var lang = saved || ((navigator.language || "tr").toLowerCase().indexOf("tr") === 0 ? "tr" : "en");
 
   // The game's pictures: Turkish ones in img/, English ones (the game run in English) in img/en/.
-  function swap(el, attr, en) {
-    var path = (el.getAttribute(attr) || "").replace(/^img\/en\//, "img/");
-    el.setAttribute(attr, en ? path.replace(/^img\//, "img/en/") : path);
+  function local(path, en) {
+    path = (path || "").replace(/^img\/en\//, "img/");
+    return en ? path.replace(/^img\//, "img/en/") : path;
   }
   function pictures() {
     var en = lang === "en";
-    $$("[data-big]").forEach(function (link) { swap(link, "href", en); swap(link.querySelector("img"), "src", en); });
-    $$("[data-lang-img]").forEach(function (img) { swap(img, "src", en); });
+    $$("[data-big]").forEach(function (link) { link.setAttribute("href", local(link.getAttribute("href"), en)); });
+    $$("img[data-src]").forEach(function (img) { img.src = local(img.getAttribute("data-src"), en); });
   }
+  // Once the page is in, the other language's pictures and the large ones load quietly,
+  // so that a change of language or a click on a picture shows at once.
+  var kept = [];
+  window.addEventListener("load", function () {
+    var later = [];
+    $$("img[data-src]").forEach(function (img) { later.push(local(img.getAttribute("data-src"), lang !== "en")); });
+    $$("[data-big]").forEach(function (link) {
+      later.push(local(link.getAttribute("href"), false), local(link.getAttribute("href"), true));
+    });
+    setTimeout(function () {
+      later.forEach(function (src) { var i = new Image(); i.decoding = "async"; i.src = src; kept.push(i); });
+    }, 400);
+  });
   function apply() { html.lang = lang; pictures(); }
   apply();
 
@@ -74,7 +87,7 @@
         $$("[data-count]", e.target).forEach(countUp);
         seen.unobserve(e.target);
       });
-    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.05, rootMargin: "0px 0px 80px 0px" });
     $$(".reveal").forEach(function (el) { seen.observe(el); });
   } else {
     $$(".reveal").forEach(function (el) { el.classList.add("in"); });
