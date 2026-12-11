@@ -4,13 +4,26 @@
   var saved = null;
   try { saved = localStorage.getItem("lang"); } catch (e) {}
   var lang = saved || ((navigator.language || "tr").toLowerCase().indexOf("tr") === 0 ? "tr" : "en");
-  html.lang = lang;
+  // The game's pictures: Turkish ones in img/, English ones (the game run in English) in img/en/.
+  function pictures() {
+    var en = lang === "en";
+    document.querySelectorAll("[data-big]").forEach(function (link) {
+      var img = link.querySelector("img");
+      [[link, "href"], [img, "src"]].forEach(function (pair) {
+        var path = pair[0].getAttribute(pair[1]).replace(/^img\/en\//, "img/");
+        pair[0].setAttribute(pair[1], en ? path.replace(/^img\//, "img/en/") : path);
+      });
+    });
+  }
+
+  function apply() { html.lang = lang; pictures(); }
+  apply();
 
   var button = document.querySelector(".lang");
   if (button) {
     button.addEventListener("click", function () {
       lang = html.lang === "tr" ? "en" : "tr";
-      html.lang = lang;
+      apply();
       try { localStorage.setItem("lang", lang); } catch (e) {}
     });
   }
