@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -166,36 +166,67 @@
     </div>
   </section>
 
+  <section class="cast" id="karakterler">
+    <div class="cast-sun" aria-hidden="true"></div>
+    <p class="eyebrow reveal"><span class="tr">Masanın aileleri</span><span class="en">The families at the table</span></p>
+    <h2 class="reveal"><span class="tr">Karakterini seç</span><span class="en">Pick your character</span></h2>
+    <p class="cast-lead reveal"><span class="tr">Sekiz karakter, sekiz renk. Hangisi masanın babası olacak?</span><span class="en">Eight characters, eight colours. Which one will run the table?</span></p>
+    <div class="cast-row">
+      <figure class="boss reveal" style="--c:#8A2A2A;--d:0.00s"><div class="hex"><img src="img/karakter/boss.webp" alt="Baron" width="256" height="256" loading="lazy" decoding="async"></div><figcaption>Baron</figcaption></figure>
+      <figure class="boss reveal" style="--c:#5B5148;--d:0.07s"><div class="hex"><img src="img/karakter/cane.webp" alt="Necdet Bey" width="256" height="256" loading="lazy" decoding="async"></div><figcaption>Necdet Bey</figcaption></figure>
+      <figure class="boss reveal" style="--c:#6B2235;--d:0.14s"><div class="hex"><img src="img/karakter/mob.webp" alt="Leyla" width="256" height="256" loading="lazy" decoding="async"></div><figcaption>Leyla</figcaption></figure>
+      <figure class="boss reveal" style="--c:#923C51;--d:0.21s"><div class="hex"><img src="img/karakter/hip.webp" alt="Ece" width="256" height="256" loading="lazy" decoding="async"></div><figcaption>Ece</figcaption></figure>
+      <figure class="boss reveal" style="--c:#34558F;--d:0.28s"><div class="hex"><img src="img/karakter/suit.webp" alt="Kaan" width="256" height="256" loading="lazy" decoding="async"></div><figcaption>Kaan</figcaption></figure>
+      <figure class="boss reveal" style="--c:#775C83;--d:0.35s"><div class="hex"><img src="img/karakter/purple.webp" alt="Aras" width="256" height="256" loading="lazy" decoding="async"></div><figcaption>Aras</figcaption></figure>
+      <figure class="boss reveal" style="--c:#274B70;--d:0.42s"><div class="hex"><img src="img/karakter/navy.webp" alt="Deniz" width="256" height="256" loading="lazy" decoding="async"></div><figcaption>Deniz</figcaption></figure>
+      <figure class="boss reveal" style="--c:#39818A;--d:0.49s"><div class="hex"><img src="img/karakter/teal.webp" alt="Ada" width="256" height="256" loading="lazy" decoding="async"></div><figcaption>Ada</figcaption></figure>
+    </div>
+  </section>
+
   <section class="features" id="oyun">
     <p class="eyebrow reveal"><span class="tr">Oyun</span><span class="en">The game</span></p>
     <h2 class="reveal"><span class="tr">Masada neler var?</span><span class="en">What's on the table</span></h2>
-    <div class="grid">
+    <div class="showcase">
+      <article class="show">
+        <a class="show-pic reveal" href="img/sehir.webp" data-big><img data-src="img/sehir.webp" alt="Şehir satın alma kartı / The city purchase card" width="1600" height="900" decoding="async"><span class="show-num">01</span></a>
+        <div class="show-text reveal" style="--d:.15s">
+          <svg class="icon drawn" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42V22l10-6v26M16 42V10l14-6v38M30 42V18l12 5v19M3 42h42"/><path d="M21 14h4M21 20h4M21 26h4M21 32h4M35 26h3M35 32h3M10 28h2M10 34h2"/></svg>
+          <h3><span class="tr">24 şehir, 8 renk</span><span class="en">24 cities, 8 colours</span></h3>
+          <p><span class="tr">İstanbul'dan New York'a, Kahire'den Tokyo'ya dünyanın şehirleri masada. Arsayı al, üstüne ev ve otel dik, aynı renkten şehirleri topla ve kirayı katla.</span><span class="en">From Istanbul to New York, Cairo to Tokyo, the world's cities are on the table. Buy the plot, raise houses and a hotel, collect a colour and multiply the rent.</span></p>
+        </div>
+      </article>
+      <article class="show flip">
+        <a class="show-pic reveal" href="img/karnaval.webp" data-big><img data-src="img/karnaval.webp" alt="Karnaval şehri / A carnival town" width="1600" height="900" decoding="async"><span class="show-num">02</span></a>
+        <div class="show-text reveal" style="--d:.15s">
+          <svg class="icon drawn" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 44V8M40 44V8M8 12c8 6 24 6 32 0"/><path d="M12 15l3 7 4-6M22 17l3 7 3-7M31 16l3 6 3-7"/><circle cx="24" cy="34" r="2"/><circle cx="16" cy="30" r="1.5"/><circle cx="32" cy="30" r="1.5"/></svg>
+          <h3><span class="tr">Karnaval şehirleri</span><span class="en">Carnival towns</span></h3>
+          <p><span class="tr">Her oyunun başında rastgele 3 şehir bayraklarla süslenir ve oyun boyunca kirası iki kat alınır. Her masa farklı başlar.</span><span class="en">At the start of every game 3 towns are hung with flags at random, and their rent is doubled for the whole game. No two tables start alike.</span></p>
+        </div>
+      </article>
+      <article class="show">
+        <a class="show-pic reveal" href="img/kartlar.webp" data-big><img data-src="img/kartlar.webp" alt="Strateji kartları / Strategy cards" width="1600" height="900" decoding="async"><span class="show-num">03</span></a>
+        <div class="show-text reveal" style="--d:.15s">
+          <svg class="icon drawn" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="20" height="30" rx="3" transform="rotate(-12 16 27)"/><rect x="22" y="8" width="20" height="30" rx="3" transform="rotate(10 32 23)"/><path d="M30 18l4 5-4 5-4-5z"/></svg>
+          <h3><span class="tr">Strateji kartları</span><span class="en">Strategy cards</span></h3>
+          <p><span class="tr">Rakibin şehrine füze at, hava saldırısı düzenle, kendi şehrine kalkan koy. Doğru kartı doğru anda oynayan masayı çevirir.</span><span class="en">Fire a missile at a rival's city, call in an air strike, shield your own. Whoever plays the right card at the right moment turns the table.</span></p>
+        </div>
+      </article>
+      <article class="show flip">
+        <a class="show-pic reveal" href="img/polis.webp" data-big><img data-src="img/polis.webp" alt="Polis otobüsü / The police bus" width="1600" height="900" decoding="async"><span class="show-num">04</span></a>
+        <div class="show-text reveal" style="--d:.15s">
+          <svg class="icon drawn" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="22" height="22" rx="4"/><rect x="22" y="22" width="20" height="20" rx="4"/><circle cx="12" cy="12" r="1.6"/><circle cx="17" cy="17" r="1.6"/><circle cx="28" cy="28" r="1.6"/><circle cx="36" cy="36" r="1.6"/><circle cx="28" cy="36" r="1.6"/><circle cx="36" cy="28" r="1.6"/></svg>
+          <h3><span class="tr">Kumarhane, otogar, polis</span><span class="en">Casino, bus station, police</span></h3>
+          <p><span class="tr">Köşelerde kumarhane kupası, şehirler arası otobüs ve seni karakola taşıyan polis otobüsü bekliyor.</span><span class="en">The corners hold the casino's cup, a bus between cities and the police bus that takes you to the station.</span></p>
+        </div>
+      </article>
+    </div>
+    <div class="grid grid-two">
       <article class="card reveal">
-        <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42V22l10-6v26M16 42V10l14-6v38M30 42V18l12 5v19M3 42h42"/><path d="M21 14h4M21 20h4M21 26h4M21 32h4M35 26h3M35 32h3M10 28h2M10 34h2"/></svg>
-        <h3><span class="tr">24 şehir, 8 renk</span><span class="en">24 cities, 8 colours</span></h3>
-        <p><span class="tr">İstanbul'dan New York'a, Kahire'den Tokyo'ya. Arsayı al, üstüne ev ve otel dik, kirayı katla.</span><span class="en">From Istanbul to New York, Cairo to Tokyo. Buy the plot, raise houses and a hotel, multiply the rent.</span></p>
-      </article>
-      <article class="card reveal" style="--d:.08s">
-        <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 44V8M40 44V8M8 12c8 6 24 6 32 0"/><path d="M12 15l3 7 4-6M22 17l3 7 3-7M31 16l3 6 3-7"/><circle cx="24" cy="34" r="2"/><circle cx="16" cy="30" r="1.5"/><circle cx="32" cy="30" r="1.5"/></svg>
-        <h3><span class="tr">Karnaval şehirleri</span><span class="en">Carnival towns</span></h3>
-        <p><span class="tr">Her oyunun başında rastgele 3 şehir karnaval şehri olur. Oyun boyunca kiraları iki kat.</span><span class="en">Every game draws 3 carnival towns at random. Their rent is doubled for the whole game.</span></p>
-      </article>
-      <article class="card reveal" style="--d:.16s">
-        <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="20" height="30" rx="3" transform="rotate(-12 16 27)"/><rect x="22" y="8" width="20" height="30" rx="3" transform="rotate(10 32 23)"/><path d="M30 18l4 5-4 5-4-5z"/></svg>
-        <h3><span class="tr">Strateji kartları</span><span class="en">Strategy cards</span></h3>
-        <p><span class="tr">Rakibin şehrine saldır, kendi şehrine kalkan koy, doğru anda elindeki kartı oyna.</span><span class="en">Strike a rival's city, shield your own, and play the right card at the right moment.</span></p>
-      </article>
-      <article class="card reveal" style="--d:.24s">
-        <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="22" height="22" rx="4"/><rect x="22" y="22" width="20" height="20" rx="4"/><circle cx="12" cy="12" r="1.6"/><circle cx="17" cy="17" r="1.6"/><circle cx="28" cy="28" r="1.6"/><circle cx="36" cy="36" r="1.6"/><circle cx="28" cy="36" r="1.6"/><circle cx="36" cy="28" r="1.6"/></svg>
-        <h3><span class="tr">Kumarhane, otogar, polis</span><span class="en">Casino, bus station, police</span></h3>
-        <p><span class="tr">Köşelerde kumarhane kupası, şehirler arası otobüs ve seni hapse taşıyan polis arabası bekliyor.</span><span class="en">The corners hold the casino's cup, a bus between cities and the police car that drives you to jail.</span></p>
-      </article>
-      <article class="card reveal" style="--d:.32s">
         <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6a16 16 0 1 0 12 26A14 14 0 0 1 30 6z"/><path d="M38 8v6M35 11h6M42 18v4M40 20h4"/></svg>
         <h3><span class="tr">Gece ve gündüz</span><span class="en">Day and night</span></h3>
         <p><span class="tr">Tek tuşla masaya gece çöker: pencereler yanar, zeplin ışıklarını açar, sokak lambaları yanar.</span><span class="en">One button brings the night: windows light up, the airship switches on its lights, the street lamps glow.</span></p>
       </article>
-      <article class="card reveal" style="--d:.4s">
+      <article class="card reveal" style="--d:.08s">
         <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="16" r="6"/><circle cx="33" cy="18" r="5"/><path d="M5 40c1-8 6-12 12-12s11 4 12 12M27 30c2-2 4-3 6-3 5 0 9 4 10 11"/></svg>
         <h3><span class="tr">Arkadaşlarınla</span><span class="en">With your friends</span></h3>
         <p><span class="tr">Steam üzerinden oda kur, kodu paylaş. Gelmeyenin yerine bilgisayar oynar, masa beklemez.</span><span class="en">Open a room over Steam and share the code. The computer takes the seat of anyone who doesn't show up.</span></p>
@@ -276,6 +307,6 @@
 </footer>
 
 <div class="viewer" hidden><button class="viewer-prev" type="button" aria-label="Önceki">‹</button><img alt=""><button class="viewer-next" type="button" aria-label="Sonraki">›</button><button class="viewer-close" type="button" aria-label="Kapat">×</button></div>
-<script src="main.js?v=10"></script>
+<script src="main.js?v=11"></script>
 </body>
 </html>
