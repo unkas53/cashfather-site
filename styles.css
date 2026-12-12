@@ -442,3 +442,46 @@ h2 { font-size: clamp(40px, 5vw, 64px); line-height: 1; margin: 4px 0 34px; }
 @media (max-width: 860px) { .community-box { grid-template-columns: 1fr; text-align: center; justify-items: center; } }
 @media (max-width: 600px) { .btn-small span { display: none; } .btn-small { padding: 7px 9px; margin-right: 8px; } }
 @media (prefers-reduced-motion: reduce) { .community-icon { animation: none; } }
+
+/* ---------- The trailer's silent preview ---------- */
+.video-box.previewing .play { opacity: 0; pointer-events: none; }
+.video-box.previewing video { cursor: pointer; }
+.unmute {
+  position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px; border: none; border-radius: 999px; cursor: pointer;
+  font: 800 16px Nunito, sans-serif; color: #2a1a06;
+  background: linear-gradient(180deg, #f6d77c, var(--gold) 55%, var(--gold-deep));
+  box-shadow: 0 10px 30px rgba(0,0,0,.5); animation: ring 2.4s ease-in-out infinite;
+  transition: transform .2s var(--ease);
+}
+.unmute:hover { transform: scale(1.06); }
+.unmute svg { width: 20px; height: 20px; }
+.unmute[hidden] { display: none; }
+
+/* ---------- Press kit ---------- */
+.press-page { max-width: 1120px; margin: 0 auto; padding: 120px 20px 90px; }
+.press-page h1 { font-size: clamp(48px, 8vw, 76px); color: var(--gold); margin: 6px 0 4px; }
+.press-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; margin-bottom: 40px; }
+.press-hero > img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 26px 70px rgba(0,0,0,.6); }
+.press-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px; }
+.press-card, .press-block { padding: 28px 32px; border-radius: 16px; border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015)); }
+.press-block { margin-top: 24px; }
+.press-card h2, .press-block h2 { font-size: 34px; margin: 0 0 14px; }
+.press-card p, .press-card li { color: var(--muted); line-height: 1.6; }
+.press-card strong { color: var(--cream); }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; margin: 0; }
+.facts dt { color: var(--gold); font-weight: 800; }
+.facts dd { margin: 0; color: var(--cream); }
+.facts a { color: var(--cream); }
+.press-shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.press-files { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.press-shot { display: block; text-decoration: none; color: var(--muted); font-size: 14px; }
+.press-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px;
+  border: 1px solid var(--line); transition: transform .25s var(--ease), border-color .25s; background: #08070a; }
+.press-logo img { object-fit: contain; padding: 14px; }
+.press-shot:hover img { transform: translateY(-3px); border-color: var(--gold); }
+.press-shot > span { display: block; margin-top: 7px; }
+.press-shot:hover > span { color: var(--gold); }
+.press-note { color: var(--muted); margin: 14px 0 0; }
+@media (max-width: 900px) { .press-hero, .press-grid { grid-template-columns: 1fr; } .press-shots { grid-template-columns: repeat(2, 1fr); } .press-files { grid-template-columns: 1fr 1fr; } }

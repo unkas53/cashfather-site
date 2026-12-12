@@ -157,6 +157,34 @@
     video.addEventListener("ended", function () { box.classList.remove("playing"); });
   });
 
+  // ---------- The trailer plays by itself, without sound and on a loop, while it is on screen; ----------
+  // ---------- "Watch with sound" starts it from the beginning with sound and its controls. ----------
+  var preview = document.querySelector("video[data-preview]");
+  var thrifty = still || (navigator.connection && navigator.connection.saveData);
+  if (preview && !thrifty && "IntersectionObserver" in window) {
+    var pbox = preview.parentElement, unmute = pbox.querySelector(".unmute"), owned = false;
+    preview.loop = true;
+    pbox.classList.add("previewing");
+    function own() {
+      if (owned) return;
+      owned = true; pbox.classList.remove("previewing"); if (unmute) unmute.hidden = true;
+      preview.loop = false; preview.muted = false; preview.controls = true; preview.currentTime = 0; preview.play();
+    }
+    if (unmute) unmute.addEventListener("click", own);
+    preview.addEventListener("click", function () { if (!owned) own(); });
+    var pkey = pbox.querySelector(".play");
+    if (pkey) pkey.addEventListener("click", own);
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (owned) return;
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+          var p = preview.play();
+          if (p && p.then) p.then(function () { if (unmute) unmute.hidden = false; }, function () {});
+        } else preview.pause();
+      });
+    }, { threshold: 0.5 }).observe(preview);
+  }
+
   // ---------- Gold coins and banknotes falling through the office. ----------
   var canvas = document.querySelector(".hero-rain");
   if (canvas && !still && canvas.getContext) {
