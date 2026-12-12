@@ -412,3 +412,33 @@ h2 { font-size: clamp(40px, 5vw, 64px); line-height: 1; margin: 4px 0 34px; }
 .latest-text { display: block; color: var(--muted); font-size: 18px; }
 .latest-more { display: inline-block; margin-top: 14px; color: var(--gold); font-weight: 800; }
 @media (max-width: 600px) { .note { padding: 24px 20px 16px; } .note h2 { font-size: 30px; } }
+
+/* ---------- Discord ---------- */
+.btn-discord {
+  display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none;
+  background: #5865f2; box-shadow: 0 10px 30px rgba(88,101,242,.35);
+  transition: transform .25s var(--ease), box-shadow .25s, background .25s;
+}
+.btn-discord svg { width: 22px; height: 22px; flex: none; }
+.btn-discord:hover { background: #6a75ff; transform: translateY(-2px); box-shadow: 0 16px 40px rgba(88,101,242,.5); }
+.btn-small { padding: 7px 14px; font-size: 15px; margin-right: 12px; box-shadow: none; }
+.btn-small svg { width: 18px; height: 18px; }
+.community { padding-top: 60px; padding-bottom: 30px; }
+.community-box {
+  max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center;
+  padding: 34px 38px; border-radius: 20px; position: relative; overflow: hidden;
+  background: radial-gradient(ellipse at 0% 0%, rgba(88,101,242,.35), transparent 60%), linear-gradient(135deg, #1b1d3a, #131222 70%);
+  border: 1px solid rgba(88,101,242,.45); box-shadow: 0 30px 80px rgba(0,0,0,.55);
+}
+.community-icon { width: 96px; height: 96px; border-radius: 26px; display: grid; place-items: center; background: #5865f2; color: #fff;
+  box-shadow: 0 0 0 10px rgba(88,101,242,.15); animation: bob 3.2s ease-in-out infinite; }
+.community-icon svg { width: 58px; height: 58px; }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
+.community h2 { margin: 4px 0 6px; }
+.community-text p:last-child { color: var(--muted); margin: 0; font-size: 18px; }
+.btn-big { padding: 18px 28px; font-size: 22px; }
+.support-or { margin-top: 12px !important; }
+.support-or a { color: #8f98ff; font-weight: 800; }
+@media (max-width: 860px) { .community-box { grid-template-columns: 1fr; text-align: center; justify-items: center; } }
+@media (max-width: 600px) { .btn-small span { display: none; } .btn-small { padding: 7px 9px; margin-right: 8px; } }
+@media (prefers-reduced-motion: reduce) { .community-icon { animation: none; } }
