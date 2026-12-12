@@ -157,6 +157,32 @@
     video.addEventListener("ended", function () { box.classList.remove("playing"); });
   });
 
+  // ---------- "Watch the trailer" opens it large, with sound; Esc, the cross or a click outside closes it. ----------
+  var tmodal = document.querySelector(".tmodal");
+  if (tmodal) {
+    var tvideo = tmodal.querySelector("video");
+    function openTrailer() {
+      tmodal.hidden = false; document.body.style.overflow = "hidden";
+      $$("video").forEach(function (v) { if (v !== tvideo && !v.classList.contains("hero-video")) v.pause(); });
+      tvideo.currentTime = 0; tvideo.muted = false; tvideo.play();
+    }
+    function closeTrailer() { tvideo.pause(); tmodal.hidden = true; document.body.style.overflow = ""; }
+    $$("[data-trailer]").forEach(function (b) { b.addEventListener("click", openTrailer); });
+    tmodal.addEventListener("click", function (e) { if (e.target === tmodal || e.target.classList.contains("tmodal-close")) closeTrailer(); });
+    tvideo.addEventListener("ended", closeTrailer);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !tmodal.hidden) closeTrailer(); });
+  }
+
+  // ---------- On a phone the bar's links open from a menu key. ----------
+  var menuKey = document.querySelector(".menu-key");
+  if (menuKey && bar) {
+    menuKey.addEventListener("click", function () {
+      var open = bar.classList.toggle("open");
+      menuKey.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    $$(".bar-links a").forEach(function (a) { a.addEventListener("click", function () { bar.classList.remove("open"); menuKey.setAttribute("aria-expanded", "false"); }); });
+  }
+
   // ---------- The game plays behind the hero, without sound; still with reduced motion or data saver. ----------
   var heroVideo = document.querySelector(".hero-video");
   if (heroVideo && (still || (navigator.connection && navigator.connection.saveData))) {
