@@ -52,7 +52,8 @@
     if (bar) bar.classList.toggle("solid", y > 40);
     var mid = window.innerHeight * 0.4;
     links.forEach(function (a) {
-      var target = document.querySelector(a.getAttribute("href"));
+      var href = a.getAttribute("href");
+      var target = href.charAt(0) === "#" && document.querySelector(href);
       if (!target) return;
       var r = target.getBoundingClientRect();
       a.classList.toggle("on", r.top <= mid && r.bottom > mid);

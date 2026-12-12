@@ -378,3 +378,37 @@ h2 { font-size: clamp(40px, 5vw, 64px); line-height: 1; margin: 4px 0 34px; }
   .icon { stroke-dashoffset: 0; }
   .hero-rain { display: none; }
 }
+
+/* ---------- Patch notes ---------- */
+.notes-page { max-width: 860px; margin: 0 auto; padding: 120px 20px 90px; }
+.notes-page h1 { font-size: clamp(48px, 8vw, 76px); color: var(--gold); margin: 6px 0 4px; }
+.notes-intro { color: var(--muted); font-size: 19px; margin: 0 0 40px; }
+.note {
+  position: relative; padding: 30px 34px 22px; margin-bottom: 28px; border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+  border: 1px solid var(--line); box-shadow: 0 22px 60px rgba(0,0,0,.45);
+}
+.note::before { content: ""; position: absolute; left: 0; top: 24px; bottom: 24px; width: 3px; border-radius: 3px; background: var(--gold); }
+.note h2 { font-size: 38px; margin: 10px 0 6px; }
+.note h3 { font-size: 24px; color: var(--gold); letter-spacing: .06em; margin: 22px 0 6px; }
+.note ul { margin: 0; padding-left: 20px; }
+.note li { color: var(--muted); margin: 7px 0; line-height: 1.55; }
+.note li strong { color: var(--cream); }
+.note-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.note-tag {
+  font-family: "Bebas Neue", Impact, sans-serif; font-size: 17px; letter-spacing: .1em;
+  color: #2a1a06; background: var(--gold); padding: 3px 10px 1px; border-radius: 6px;
+}
+.note-head time { color: var(--muted); font-weight: 800; }
+.bar-links a.on { color: var(--gold); }
+.latest { padding-top: 40px; padding-bottom: 20px; max-width: 900px; margin: 0 auto; }
+.latest-card {
+  display: block; margin-top: 14px; padding: 28px 32px; border-radius: 16px; text-decoration: none; color: inherit;
+  background: linear-gradient(135deg, rgba(227,182,74,.12), rgba(255,255,255,.02) 60%);
+  border: 1px solid var(--line); transition: transform .3s var(--ease), border-color .3s, box-shadow .3s;
+}
+.latest-card:hover { transform: translateY(-4px); border-color: rgba(227,182,74,.6); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+.latest-title { display: block; font-family: "Bebas Neue", Impact, sans-serif; font-size: 40px; color: var(--cream); margin: 12px 0 4px; }
+.latest-text { display: block; color: var(--muted); font-size: 18px; }
+.latest-more { display: inline-block; margin-top: 14px; color: var(--gold); font-weight: 800; }
+@media (max-width: 600px) { .note { padding: 24px 20px 16px; } .note h2 { font-size: 30px; } }
