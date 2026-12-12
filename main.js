@@ -157,6 +157,12 @@
     video.addEventListener("ended", function () { box.classList.remove("playing"); });
   });
 
+  // ---------- The game plays behind the hero, without sound; still with reduced motion or data saver. ----------
+  var heroVideo = document.querySelector(".hero-video");
+  if (heroVideo && (still || (navigator.connection && navigator.connection.saveData))) {
+    heroVideo.removeAttribute("autoplay"); heroVideo.preload = "none"; heroVideo.pause();
+  }
+
   // ---------- The trailer plays by itself, without sound and on a loop, while it is on screen; ----------
   // ---------- "Watch with sound" starts it from the beginning with sound and its controls. ----------
   var preview = document.querySelector("video[data-preview]");

@@ -75,7 +75,7 @@ h1, h2, h3, .bar-logo span, .btn, .stat b, .ticker, .eyebrow {
 }
 .hero-art {
   position: absolute; inset: -4%;
-  background: url("img/ofis.webp") right center / auto 100% no-repeat;
+  background: #0b0a0e url("img/hero-loop.webp") center / cover no-repeat;
   animation: drift 26s ease-in-out infinite alternate;
   transform-origin: 75% 40%;
 }
@@ -367,7 +367,7 @@ h2 { font-size: clamp(40px, 5vw, 64px); line-height: 1; margin: 4px 0 34px; }
 @media (max-width: 760px) {
   .bar-links { display: none; }
   .lang { margin-left: auto; }
-  .hero-art { background-position: 72% center; opacity: .5; }
+  .hero-art { opacity: .55; }
   .stats { grid-template-columns: repeat(2, 1fr); row-gap: 34px; }
   .ticker { font-size: 24px; }
 }
@@ -485,3 +485,7 @@ h2 { font-size: clamp(40px, 5vw, 64px); line-height: 1; margin: 4px 0 34px; }
 .press-shot:hover > span { color: var(--gold); }
 .press-note { color: var(--muted); margin: 14px 0 0; }
 @media (max-width: 900px) { .press-hero, .press-grid { grid-template-columns: 1fr; } .press-shots { grid-template-columns: repeat(2, 1fr); } .press-files { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- The game playing behind the hero ---------- */
+.hero-art:has(.hero-video) { inset: 0; animation: none; }
+.hero-video { width: 100%; height: 100%; object-fit: cover; object-position: 60% center; display: block; filter: saturate(1.05) contrast(1.05); }
