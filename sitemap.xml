@@ -4,7 +4,7 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://cashfather.games/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <image:image><image:loc>https://cashfather.games/img/paylasim.jpg</image:loc></image:image>
     <image:image><image:loc>https://cashfather.games/img/masa.webp</image:loc></image:image>
     <image:image><image:loc>https://cashfather.games/img/gece.webp</image:loc></image:image>
@@ -31,11 +31,11 @@
   </url>
   <url>
     <loc>https://cashfather.games/guncellemeler.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://cashfather.games/basin.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <image:image><image:loc>https://cashfather.games/basin/cash-father-key-art.jpg</image:loc></image:image>
   </url>
   <url>
