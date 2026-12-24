@@ -1,5 +1,6 @@
 (function () {
   var html = document.documentElement;
+  html.classList.add("js");
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $$ = function (q, root) { return Array.prototype.slice.call((root || document).querySelectorAll(q)); };
 
@@ -46,7 +47,6 @@
   // ---------- The bar turns solid once the page moves, and marks the section on screen. ----------
   var bar = document.querySelector(".bar");
   var links = $$(".bar-links a");
-  var sky = document.querySelector(".support .skyline");
   function onScroll() {
     var y = window.scrollY;
     if (bar) bar.classList.toggle("solid", y > 40);
@@ -58,10 +58,6 @@
       var r = target.getBoundingClientRect();
       a.classList.toggle("on", r.top <= mid && r.bottom > mid);
     });
-    if (sky && !still) {
-      var box = sky.parentElement.getBoundingClientRect();
-      sky.style.setProperty("--sky", Math.max(0, box.bottom - window.innerHeight) * 0.25 + "px");
-    }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -92,31 +88,6 @@
     $$(".reveal").forEach(function (el) { seen.observe(el); });
   } else {
     $$(".reveal").forEach(function (el) { el.classList.add("in"); });
-  }
-
-  // ---------- The cities' ticker runs round without a seam: its text twice over. ----------
-  $$(".ticker-row").forEach(function (row) {
-    $$("span", row).forEach(function (s) { row.appendChild(s.cloneNode(true)); });
-  });
-
-  // ---------- A gold light follows the pointer over a card; the pictures tilt towards it. ----------
-  $$(".card").forEach(function (card) {
-    card.addEventListener("pointermove", function (e) {
-      var r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", e.clientX - r.left + "px");
-      card.style.setProperty("--my", e.clientY - r.top + "px");
-    });
-  });
-  if (!still) {
-    $$(".gallery a").forEach(function (a) {
-      a.addEventListener("pointermove", function (e) {
-        var r = a.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        a.style.setProperty("--ry", x * 10 + "deg");
-        a.style.setProperty("--rx", -y * 8 + "deg");
-      });
-      a.addEventListener("pointerleave", function () { a.style.setProperty("--ry", "0deg"); a.style.setProperty("--rx", "0deg"); });
-    });
   }
 
   // ---------- Day and night: the line follows the slider; it sweeps once when first seen. ----------
@@ -163,7 +134,7 @@
     var tvideo = tmodal.querySelector("video");
     function openTrailer() {
       tmodal.hidden = false; document.body.style.overflow = "hidden";
-      $$("video").forEach(function (v) { if (v !== tvideo && !v.classList.contains("hero-video")) v.pause(); });
+      $$("video").forEach(function (v) { if (v !== tvideo) v.pause(); });
       tvideo.currentTime = 0; tvideo.muted = false; tvideo.play();
     }
     function closeTrailer() { tvideo.pause(); tmodal.hidden = true; document.body.style.overflow = ""; }
@@ -181,12 +152,6 @@
       menuKey.setAttribute("aria-expanded", open ? "true" : "false");
     });
     $$(".bar-links a").forEach(function (a) { a.addEventListener("click", function () { bar.classList.remove("open"); menuKey.setAttribute("aria-expanded", "false"); }); });
-  }
-
-  // ---------- The game plays behind the hero, without sound; still with reduced motion or data saver. ----------
-  var heroVideo = document.querySelector(".hero-video");
-  if (heroVideo && (still || (navigator.connection && navigator.connection.saveData))) {
-    heroVideo.removeAttribute("autoplay"); heroVideo.preload = "none"; heroVideo.pause();
   }
 
   // ---------- The trailer plays by itself, without sound and on a loop, while it is on screen; ----------
@@ -217,90 +182,38 @@
     }, { threshold: 0.5 }).observe(preview);
   }
 
-  // ---------- Gold coins and banknotes falling through the office. ----------
-  var canvas = document.querySelector(".hero-rain");
-  if (canvas && !still && canvas.getContext) {
-    var ctx = canvas.getContext("2d");
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var W = 0, H = 0, things = [], running = true, last = 0;
-    function size() {
-      W = canvas.clientWidth; H = canvas.clientHeight;
-      canvas.width = W * dpr; canvas.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    function make(top) {
-      var depth = 0.35 + Math.random() * 0.65;
-      return {
-        note: Math.random() < 0.35,
-        x: W * (0.3 + Math.random() * 0.75),
-        y: top ? -40 - Math.random() * 60 : Math.random() * H,
-        s: depth,
-        vy: 40 + 90 * depth,
-        vx: (Math.random() - 0.5) * 24,
-        a: Math.random() * Math.PI * 2, va: (Math.random() - 0.5) * 2.4,
-        f: Math.random() * Math.PI * 2, vf: 2 + Math.random() * 4,
-        sway: Math.random() * Math.PI * 2
-      };
-    }
-    function coin(p) {
-      var r = 15 * p.s, flip = Math.cos(p.f);
-      ctx.scale(Math.max(0.12, Math.abs(flip)), 1);
-      var g = ctx.createLinearGradient(-r, -r, r, r);
-      g.addColorStop(0, "#fff0b0"); g.addColorStop(0.45, flip > 0 ? "#e3b64a" : "#c99a32"); g.addColorStop(1, "#7a5212");
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "rgba(90,60,10,.8)"; ctx.lineWidth = 1.2 * p.s;
-      ctx.beginPath(); ctx.arc(0, 0, r * 0.72, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = "rgba(90,60,10,.9)";
-      ctx.font = "bold " + Math.round(r * 1.1) + "px Nunito, sans-serif";
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText("$", 0, r * 0.06);
-    }
-    function note(p) {
-      var w = 62 * p.s, h = 30 * p.s, flip = Math.cos(p.f);
-      ctx.scale(1, Math.max(0.15, Math.abs(flip)));
-      ctx.fillStyle = flip > 0 ? "#3f9a52" : "#2f7a40";
-      ctx.fillRect(-w / 2, -h / 2, w, h);
-      ctx.strokeStyle = "rgba(210,240,200,.55)"; ctx.lineWidth = 1;
-      ctx.strokeRect(-w / 2 + 2.5 * p.s, -h / 2 + 2.5 * p.s, w - 5 * p.s, h - 5 * p.s);
-      ctx.fillStyle = "rgba(240,230,190,.85)";
-      ctx.fillRect(-w * 0.08, -h / 2, w * 0.16, h);
-      ctx.fillStyle = "rgba(210,240,200,.7)";
-      ctx.beginPath(); ctx.arc(-w * 0.28, 0, h * 0.22, 0, Math.PI * 2); ctx.fill();
-    }
-    function frame(t) {
-      if (!running) return;
-      var dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
-      ctx.clearRect(0, 0, W, H);
-      for (var i = 0; i < things.length; i++) {
-        var p = things[i];
-        p.sway += dt;
-        p.y += p.vy * dt;
-        p.x += (p.vx + Math.sin(p.sway * 1.3) * (p.note ? 30 : 10)) * dt;
-        p.a += p.va * dt * (p.note ? 0.6 : 1);
-        p.f += p.vf * dt;
-        if (p.y > H + 50) things[i] = make(true);
-        ctx.save();
-        ctx.globalAlpha = 0.45 + 0.55 * p.s;
-        ctx.translate(p.x, p.y); ctx.rotate(p.a);
-        if (p.note) note(p); else coin(p);
-        ctx.restore();
-      }
-      requestAnimationFrame(frame);
-    }
-    size();
-    var count = W < 700 ? 18 : 42;
-    for (var i = 0; i < count; i++) things.push(make(false));
-    things.sort(function (a, b) { return a.s - b.s; });
-    window.addEventListener("resize", size);
-    var hero = document.querySelector(".hero");
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (e) {
-        var was = running; running = e[0].isIntersecting;
-        if (running && !was) { last = 0; requestAnimationFrame(frame); }
-      }).observe(hero);
-    }
-    requestAnimationFrame(frame);
+  // ---------- The hero takes the chosen character's own colour. ----------
+  var hero = document.querySelector(".hero"), says = document.querySelector(".hero-says");
+  function choose(b, quiet) {
+    var who = b.getAttribute("data-who"), man = hero.querySelector(".hero-man");
+    hero.className = "hero " + who;
+    $$("[data-who]").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+    man.src = "deneme/r/" + who + ".webp";
+    says.firstChild.textContent = b.getAttribute("data-name");
+    says.lastChild.textContent = b.getAttribute("data-" + html.lang);
+    if (!quiet && !still && man.animate) man.animate([{ transform: "translateX(30%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 480, easing: "cubic-bezier(.2,.9,.25,1)" });
+  }
+  function chosen() { return hero.querySelector('[data-who][aria-pressed="true"]'); }
+  if (hero) {
+    $$("[data-who]").forEach(function (b) { b.addEventListener("click", function () { choose(b); }); });
+    choose(chosen(), true);
+    if (button) button.addEventListener("click", function () { choose(chosen(), true); });
+  }
+
+  // ---------- The small preview opens in its place on a computer, and on a page of its own on a phone. ----------
+  var demo = document.querySelector("[data-demo]");
+  if (demo) {
+    demo.addEventListener("click", function (e) {
+      if (window.innerWidth < 900) return;
+      e.preventDefault();
+      var f = document.createElement("iframe");
+      f.src = "deneme/"; f.title = "CASH FATHER"; f.allow = "autoplay; fullscreen";
+      demo.parentElement.replaceChildren(f);
+    });
+    if (button) button.addEventListener("click", function () {
+      var f = document.querySelector(".demo-box iframe");
+      if (f) f.contentWindow.location.reload();
+    });
   }
 
   // ---------- The screenshots open large over the page, with arrows to go through them. ----------
