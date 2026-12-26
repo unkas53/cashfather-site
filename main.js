@@ -1,8 +1,11 @@
 (function () {
   var html = document.documentElement;
   html.classList.add("js");
-  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var media = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
+  var still = media("(prefers-reduced-motion: reduce)");
+  var thrifty = still || (navigator.connection && navigator.connection.saveData);
   var $$ = function (q, root) { return Array.prototype.slice.call((root || document).querySelectorAll(q)); };
+  var watches = "IntersectionObserver" in window;
 
   // ---------- Every language has pages of its own; the menu's choice is kept, so that cashfather.games opens in it. ----------
   var langs = document.querySelector(".langs");
@@ -16,58 +19,99 @@
     document.addEventListener("click", function (e) { if (langs.open && !langs.contains(e.target)) langs.open = false; });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") langs.open = false; });
   }
-  // The large pictures load quietly once the page is in, so that a click on one shows it at once.
-  var kept = [];
-  window.addEventListener("load", function () {
-    setTimeout(function () {
-      $$("[data-big]").forEach(function (link) { var i = new Image(); i.decoding = "async"; i.src = link.getAttribute("href"); kept.push(i); });
-    }, 1500);
-  });
 
-  // ---------- The bar turns solid once the page moves, and marks the section on screen. ----------
-  var bar = document.querySelector(".bar");
-  var links = $$(".bar-links a");
-  function onScroll() {
-    var y = window.scrollY;
-    if (bar) bar.classList.toggle("solid", y > 40);
-    var mid = window.innerHeight * 0.4;
-    links.forEach(function (a) {
-      var href = a.getAttribute("href");
-      var target = href.charAt(0) === "#" && document.querySelector(href);
-      if (!target) return;
-      var r = target.getBoundingClientRect();
-      a.classList.toggle("on", r.top <= mid && r.bottom > mid);
+  // ---------- The game's silent films behind the page: each loads as it nears the screen and runs only while it is on it. ----------
+  if (!thrifty && watches) {
+    var films = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        v.wanted = e.isIntersecting;
+        if (!e.isIntersecting) { v.pause(); return; }
+        if (!v.src) {
+          v.src = v.getAttribute("data-film").replace(".mp4", window.innerWidth * (window.devicePixelRatio || 1) > 1500 ? ".mp4" : "-k.mp4");
+          v.addEventListener("playing", function () { v.classList.add("live"); });
+        }
+        run(v);
+      });
+    }, { rootMargin: "10% 0px" });
+    $$("video[data-film]").forEach(function (v) { films.observe(v); });
+  }
+  // A film of the day's scenes runs only while its own scene is the one shown.
+  function run(v) {
+    var scene = v.parentElement, off = scene.parentElement.classList.contains("stage") && !scene.classList.contains("on");
+    if (!v.src) return;
+    if (off || !v.wanted) { v.pause(); return; }
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+
+  // ---------- The day at the table: the scene behind is the one of the window nearest the middle of the screen. ----------
+  var day = document.querySelector(".day");
+  var steps = $$(".step"), scenes = $$(".stage .scene"), shown = -1;
+  function stage() {
+    if (!day) return;
+    var box = day.getBoundingClientRect(), tall = window.innerHeight;
+    if (box.top > tall || box.bottom < 0) return;
+    day.classList.toggle("moved", box.top < -tall * 0.15);
+    var at = 0;
+    steps.forEach(function (s, i) { if (s.getBoundingClientRect().top < tall * 0.55) at = i; });
+    if (at === shown) return;
+    shown = at;
+    scenes.forEach(function (s, i) {
+      s.classList.toggle("on", i === at);
+      $$("img[data-src]", s).forEach(function (img) { if (Math.abs(i - at) < 2) { img.src = img.getAttribute("data-src"); img.removeAttribute("data-src"); } });
+      if (i === at + 1) $$("img[data-src]", s).forEach(function (img) { img.src = img.getAttribute("data-src"); img.removeAttribute("data-src"); });
+      $$("video", s).forEach(run);
     });
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
 
-  // ---------- Things slide in as they come on screen; the numbers count up. ----------
-  function countUp(el) {
-    var to = +el.getAttribute("data-count");
-    if (still) { el.textContent = to; return; }
-    var start = null;
-    el.textContent = "0";
-    function step(t) {
-      if (start === null) start = t;
-      var k = Math.min(1, (t - start) / 1400);
-      el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
+  // ---------- The bar marks the section on screen. ----------
+  var links = $$('.bar-links a[href^="#"]').map(function (a) { return [a, document.querySelector(a.getAttribute("href"))]; });
+  var waiting = false;
+  function moved() {
+    waiting = false;
+    stage();
+    var mid = window.innerHeight * 0.45;
+    var here = links.filter(function (l) {
+      if (!l[1]) return false;
+      var r = l[1].getBoundingClientRect();
+      return r.top <= mid && r.bottom > mid;
+    });
+    // Two sections can stand side by side: then the one just asked for, or the first.
+    var one = here.filter(function (l) { return l[0].getAttribute("href") === location.hash; })[0] || here[0];
+    links.forEach(function (l) { l[0].classList.toggle("on", l === one); });
   }
-  if ("IntersectionObserver" in window) {
-    var seen = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        e.target.classList.add("in");
-        $$("[data-count]", e.target).forEach(countUp);
-        seen.unobserve(e.target);
-      });
-    }, { threshold: 0.05, rootMargin: "0px 0px 80px 0px" });
-    $$(".reveal").forEach(function (el) { seen.observe(el); });
-  } else {
-    $$(".reveal").forEach(function (el) { el.classList.add("in"); });
+  function soon() { if (!waiting) { waiting = true; requestAnimationFrame(moved); } }
+  window.addEventListener("scroll", soon, { passive: true });
+  window.addEventListener("resize", soon);
+  moved();
+
+  // ---------- The eight at the table: the chosen one steps forward and says their line. ----------
+  var says = document.querySelector(".says"), line = document.querySelector(".line");
+  if (says && line) {
+    var people = $$("[data-who]", line);
+    var choose = function (b, quiet) {
+      people.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      says.firstElementChild.textContent = b.getAttribute("data-name");
+      says.lastElementChild.textContent = b.getAttribute("data-line");
+      if (!quiet && !still && says.animate) says.animate([{ transform: "translateY(12px) scale(.96)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "ease-out" });
+      if (!quiet && line.scrollWidth > line.clientWidth) line.scrollTo({ left: line.scrollLeft + b.getBoundingClientRect().left + b.offsetWidth / 2 - innerWidth / 2, behavior: still ? "auto" : "smooth" });
+    };
+    people.forEach(function (b) { b.addEventListener("click", function () { choose(b); }); });
+    choose(people.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0] || people[0], true);
+    // On a phone only a few of them fit: the one who speaks stands in the middle from the start.
+    var first = people.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0];
+    if (line.scrollWidth > line.clientWidth) line.scrollLeft += first.getBoundingClientRect().left + first.offsetWidth / 2 - innerWidth / 2;
+    // On a phone the row is pushed with the finger: whoever stands in the middle speaks.
+    var settle;
+    line.addEventListener("scroll", function () {
+      clearTimeout(settle);
+      settle = setTimeout(function () {
+        var mid = innerWidth / 2, best = null, far = 1e9;
+        people.forEach(function (b) { var r = b.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < far) { far = d; best = b; } });
+        if (best && best.getAttribute("aria-pressed") !== "true") choose(best, true);
+      }, 120);
+    }, { passive: true });
   }
 
   // ---------- Day and night: the line follows the slider; it sweeps once when first seen. ----------
@@ -76,7 +120,7 @@
     function set(v) { box.style.setProperty("--split", v + "%"); }
     input.addEventListener("input", function () { set(input.value); box.dataset.touched = "1"; });
     set(input.value);
-    if (still || !("IntersectionObserver" in window)) return;
+    if (still || !watches) return;
     var once = new IntersectionObserver(function (entries) {
       if (!entries[0].isIntersecting) return;
       once.disconnect();
@@ -84,8 +128,7 @@
       function sweep(t) {
         if (box.dataset.touched) return;
         if (start === null) start = t;
-        var k = Math.min(1, (t - start) / 2600);
-        var v = 50 + 38 * Math.sin(k * Math.PI * 2) * (1 - k);
+        var k = Math.min(1, (t - start) / 3600), v = 50 + 34 * Math.sin(k * Math.PI * 2) * (1 - k);
         set(v); input.value = v;
         if (k < 1) requestAnimationFrame(sweep);
       }
@@ -98,7 +141,6 @@
   var videos = $$(".video-box video");
   videos.forEach(function (video) {
     var box = video.parentElement, key = box.querySelector(".play");
-    // The controls come with the first play, so the poster is seen whole until then.
     if (key) key.addEventListener("click", function () { video.controls = true; video.play(); });
     video.addEventListener("play", function () {
       box.classList.add("playing");
@@ -107,46 +149,17 @@
     video.addEventListener("pause", function () { if (video.currentTime === 0) box.classList.remove("playing"); });
     video.addEventListener("ended", function () { box.classList.remove("playing"); });
   });
-
-  // ---------- "Watch the trailer" opens it large, with sound; Esc, the cross or a click outside closes it. ----------
-  var tmodal = document.querySelector(".tmodal");
-  if (tmodal) {
-    var tvideo = tmodal.querySelector("video");
-    function openTrailer() {
-      tmodal.hidden = false; document.body.style.overflow = "hidden";
-      $$("video").forEach(function (v) { if (v !== tvideo) v.pause(); });
-      tvideo.currentTime = 0; tvideo.muted = false; tvideo.play();
-    }
-    function closeTrailer() { tvideo.pause(); tmodal.hidden = true; document.body.style.overflow = ""; }
-    $$("[data-trailer]").forEach(function (b) { b.addEventListener("click", openTrailer); });
-    tmodal.addEventListener("click", function (e) { if (e.target === tmodal || e.target.classList.contains("tmodal-close")) closeTrailer(); });
-    tvideo.addEventListener("ended", closeTrailer);
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !tmodal.hidden) closeTrailer(); });
-  }
-
-  // ---------- On a phone the bar's links open from a menu key. ----------
-  var menuKey = document.querySelector(".menu-key");
-  if (menuKey && bar) {
-    menuKey.addEventListener("click", function () {
-      var open = bar.classList.toggle("open");
-      menuKey.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    $$(".bar-links a").forEach(function (a) { a.addEventListener("click", function () { bar.classList.remove("open"); menuKey.setAttribute("aria-expanded", "false"); }); });
-  }
-
-  // ---------- The trailer plays by itself, without sound and on a loop, while it is on screen; ----------
-  // ---------- "Watch with sound" starts it from the beginning with sound and its controls. ----------
+  // The trailer plays by itself, without sound, while it is on screen; "Watch with sound" starts it from the beginning.
   var preview = document.querySelector("video[data-preview]");
-  var thrifty = still || (navigator.connection && navigator.connection.saveData);
-  if (preview && !thrifty && "IntersectionObserver" in window) {
+  if (preview && !thrifty && watches) {
     var pbox = preview.parentElement, unmute = pbox.querySelector(".unmute"), owned = false;
     preview.loop = true;
     pbox.classList.add("previewing");
-    function own() {
+    var own = function () {
       if (owned) return;
       owned = true; pbox.classList.remove("previewing"); if (unmute) unmute.hidden = true;
       preview.loop = false; preview.muted = false; preview.controls = true; preview.currentTime = 0; preview.play();
-    }
+    };
     if (unmute) unmute.addEventListener("click", own);
     preview.addEventListener("click", function () { if (!owned) own(); });
     var pkey = pbox.querySelector(".play");
@@ -162,21 +175,30 @@
     }, { threshold: 0.5 }).observe(preview);
   }
 
-  // ---------- The hero takes the chosen character's own colour. ----------
-  var hero = document.querySelector(".hero"), says = document.querySelector(".hero-says");
-  function choose(b, quiet) {
-    var who = b.getAttribute("data-who"), man = hero.querySelector(".hero-man");
-    hero.className = "hero " + who;
-    $$("[data-who]").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
-    man.src = "/deneme/r/" + who + ".webp";
-    says.firstChild.textContent = b.getAttribute("data-name");
-    says.lastChild.textContent = b.getAttribute("data-line");
-    if (!quiet && !still && man.animate) man.animate([{ transform: "translateX(30%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 480, easing: "cubic-bezier(.2,.9,.25,1)" });
+  // ---------- "Watch the trailer" opens it large, with sound; Esc, the cross or a click outside closes it. ----------
+  var tmodal = document.querySelector(".tmodal");
+  if (tmodal) {
+    var tvideo = tmodal.querySelector("video"), opener = null;
+    var closeTrailer = function () { tvideo.pause(); tmodal.hidden = true; document.body.style.overflow = ""; if (opener) opener.focus(); };
+    $$("[data-trailer]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        opener = b; tmodal.hidden = false; document.body.style.overflow = "hidden";
+        videos.forEach(function (v) { v.pause(); });
+        tvideo.currentTime = 0; tvideo.muted = false; tvideo.play(); tmodal.querySelector("button").focus();
+      });
+    });
+    tmodal.addEventListener("click", function (e) { if (e.target === tmodal || e.target.closest(".tmodal-close")) closeTrailer(); });
+    tvideo.addEventListener("ended", closeTrailer);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !tmodal.hidden) closeTrailer(); });
   }
-  function chosen() { return hero.querySelector('[data-who][aria-pressed="true"]'); }
-  if (hero) {
-    $$("[data-who]").forEach(function (b) { b.addEventListener("click", function () { choose(b); }); });
-    choose(chosen(), true);
+
+  // ---------- On a phone the bar's links open from a menu key. ----------
+  var bar = document.querySelector(".bar"), menuKey = document.querySelector(".menu-key");
+  if (menuKey && bar) {
+    var fold = function (open) { bar.classList.toggle("open", open); menuKey.setAttribute("aria-expanded", open ? "true" : "false"); };
+    menuKey.addEventListener("click", function () { fold(!bar.classList.contains("open")); });
+    $$(".bar-links a").forEach(function (a) { a.addEventListener("click", function () { fold(false); }); });
+    document.addEventListener("click", function (e) { if (!bar.contains(e.target)) fold(false); });
   }
 
   // ---------- The small preview opens in its place on a computer, and on a page of its own on a phone. ----------
@@ -191,21 +213,20 @@
     });
   }
 
-  // ---------- The screenshots open large over the page, with arrows to go through them. ----------
+  // ---------- The pictures open large over the page, with keys to go through them. ----------
   var viewer = document.querySelector(".viewer");
   if (!viewer) return;
-  var big = viewer.querySelector("img");
-  var shots = $$("[data-big]"), at = 0;
+  var big = viewer.querySelector("img"), shots = $$("[data-big]"), at = 0, from = null;
   function show(i) {
     at = (i + shots.length) % shots.length;
     big.src = shots[at].getAttribute("href");
     big.alt = shots[at].querySelector("img").alt;
-    big.style.animation = "none"; void big.offsetWidth; big.style.animation = "";
     viewer.hidden = false;
+    [at + 1, at - 1].forEach(function (n) { new Image().src = shots[(n + shots.length) % shots.length].getAttribute("href"); });
   }
-  function close() { viewer.hidden = true; big.removeAttribute("src"); }
+  function close() { viewer.hidden = true; big.removeAttribute("src"); if (from) from.focus({ preventScroll: true }); }
   shots.forEach(function (link, i) {
-    link.addEventListener("click", function (event) { event.preventDefault(); show(i); });
+    link.addEventListener("click", function (event) { event.preventDefault(); from = link; show(i); viewer.querySelector(".viewer-close").focus(); });
   });
   viewer.addEventListener("click", function (e) {
     if (e.target.closest(".viewer-prev")) show(at - 1);

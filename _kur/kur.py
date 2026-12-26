@@ -11,7 +11,7 @@ import html, io, json, os, re, sys
 
 K = os.path.dirname(os.path.abspath(__file__)); W = os.path.dirname(K)
 SITE = "https://cashfather.games"
-VERSION = "16"        # of styles.css and main.js: raise it when either changes
+VERSION = "25"        # of styles.css and main.js: raise it when either changes
 CHANGED = "2026-12-26"
 
 # code of the texts, folder, lang=, hreflangs, Open Graph's locale, the language's own name, short name on the key, group of letters
@@ -48,27 +48,30 @@ LANGS = [
     ("zht", "zh-hant", "zh-Hant", ["zh-Hant"], "zh_TW", "繁體中文", "繁", "taiwan"),
 ]
 
-# Google Fonts' families for each group of letters: the asked families, the heading's family and weight, the text's family, the heading's line height
-ANTON, BARLOW = "Anton", "Barlow+Semi+Condensed:wght@500;600;700"
+# Google Fonts' families for each group of letters: the asked families, the heading's family and weight, the text's family, the heading's line height.
+# The game's own face is Besley; Google's has no Cyrillic, Greek or Vietnamese letters, so those two alphabets take the game's file (yazi/).
+BESLEY, FIGTREE, COMMISSIONER = "Besley:wght@800", "Figtree:wght@500;600;700", "Commissioner:wght@500;600;700"
 FONTS = {
-    "latin": ([ANTON, BARLOW], '"Anton", Impact, sans-serif', 400, '"Barlow Semi Condensed", system-ui, sans-serif', 1.12),
-    "viet": ([ANTON, BARLOW], '"Anton", Impact, sans-serif', 400, '"Barlow Semi Condensed", system-ui, sans-serif', 1.3),
-    "slav": ([ANTON, "Sofia+Sans+Extra+Condensed:wght@900", "Sofia+Sans+Semi+Condensed:wght@500;600;700"], '"Sofia Sans Extra Condensed", Impact, sans-serif', 900, '"Sofia Sans Semi Condensed", system-ui, sans-serif', 1.04),
-    "arab": ([ANTON, "Lalezar", "Cairo:wght@500;600;700"], '"Lalezar", "Segoe UI", sans-serif', 400, '"Cairo", "Segoe UI", system-ui, sans-serif', 1.3),
-    "thai": ([ANTON, "Kanit:wght@800", "Sarabun:wght@500;600;700"], '"Kanit", "Leelawadee UI", sans-serif', 800, '"Sarabun", "Leelawadee UI", system-ui, sans-serif', 1.35),
-    "japan": ([ANTON, "Dela+Gothic+One", "Noto+Sans+JP:wght@500;700"], '"Dela Gothic One", "Yu Gothic UI", sans-serif', 400, '"Noto Sans JP", "Yu Gothic UI", system-ui, sans-serif', 1.25),
-    "korea": ([ANTON, "Black+Han+Sans", "Noto+Sans+KR:wght@500;700"], '"Black Han Sans", "Malgun Gothic", sans-serif', 400, '"Noto Sans KR", "Malgun Gothic", system-ui, sans-serif', 1.2),
-    "china": ([ANTON, "Noto+Sans+SC:wght@500;700;900"], '"Noto Sans SC", "Microsoft YaHei", sans-serif', 900, '"Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif', 1.2),
-    "taiwan": ([ANTON, "Noto+Sans+TC:wght@500;700;900"], '"Noto Sans TC", "Microsoft JhengHei", sans-serif', 900, '"Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif', 1.2),
+    "latin": ([BESLEY, FIGTREE], '"Besley", "Besley Site", Rockwell, Georgia, serif', 800, '"Figtree", system-ui, sans-serif', 1.08),
+    "viet": ([BESLEY, FIGTREE, "Bitter:wght@800", COMMISSIONER], '"Bitter", Georgia, serif', 800, '"Commissioner", system-ui, sans-serif', 1.22),
+    "slav": ([BESLEY, FIGTREE, COMMISSIONER], '"Besley Site", Georgia, serif', 800, '"Commissioner", system-ui, sans-serif', 1.1),
+    "arab": ([BESLEY, FIGTREE, "El+Messiri:wght@700", "Cairo:wght@500;600;700"], '"El Messiri", "Segoe UI", serif', 700, '"Cairo", "Segoe UI", system-ui, sans-serif', 1.35),
+    "thai": ([BESLEY, FIGTREE, "Noto+Serif+Thai:wght@800", "Sarabun:wght@500;600;700"], '"Noto Serif Thai", "Leelawadee UI", serif', 800, '"Sarabun", "Leelawadee UI", system-ui, sans-serif', 1.4),
+    "japan": ([BESLEY, FIGTREE, "Shippori+Mincho+B1:wght@800", "Noto+Sans+JP:wght@500;700"], '"Shippori Mincho B1", "Yu Mincho", serif', 800, '"Noto Sans JP", "Yu Gothic UI", system-ui, sans-serif', 1.25),
+    "korea": ([BESLEY, FIGTREE, "Hahmlet:wght@800", "Noto+Sans+KR:wght@500;700"], '"Hahmlet", "Batang", serif', 800, '"Noto Sans KR", "Malgun Gothic", system-ui, sans-serif', 1.25),
+    "china": ([BESLEY, FIGTREE, "Noto+Serif+SC:wght@900", "Noto+Sans+SC:wght@500;700"], '"Noto Serif SC", "SimSun", serif', 900, '"Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif', 1.22),
+    "taiwan": ([BESLEY, FIGTREE, "Noto+Serif+TC:wght@900", "Noto+Sans+TC:wght@500;700"], '"Noto Serif TC", "PMingLiU", serif', 900, '"Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif', 1.22),
 }
-# how wide a heading's letter is beside Anton's, and how many of Anton's letters fit on a line of the first screen
-WIDE = {"latin": 1, "viet": 1, "slav": .92, "arab": .9, "thai": 1.25, "japan": 2.3, "korea": 1.9, "china": 2.1, "taiwan": 2.1}
-LINE = 17.5
+# how wide a heading's letter is beside Besley's capitals, and how many of Besley's letters fit on a line of the first screen
+WIDE = {"latin": 1, "viet": .86, "slav": 1.04, "arab": .62, "thai": .8, "japan": 1.28, "korea": 1.2, "china": 1.28, "taiwan": 1.28}
+LINE = 15.5
 WINNER = 8   # the same for the words beside the winner in the little game
 
 PAGES = [("home", ""), ("play", "play/"), ("updates", "updates/"), ("press", "press/"), ("privacy", "privacy/")]
 TITLES = {"press": ("t2", "d2"), "updates": ("t3", "d3"), "privacy": ("t4", "d4"), "play": ("t5", "d5")}
-WHO = ["ece", "baron", "ada", "deniz", "leyla", "aras", "kaan", "necdet"]
+WHO = ["ece", "baron", "ada", "deniz", "leyla", "aras", "kaan", "necdet"]   # s1 to s8 are their lines
+STAND = ["ada", "kaan", "leyla", "necdet", "baron", "ece", "aras", "deniz"]   # how they stand side by side, and their pictures' widths at 760 high
+FIGURE = {"ece": 295, "baron": 414, "ada": 295, "deniz": 293, "leyla": 329, "aras": 336, "kaan": 356, "necdet": 411}
 DISCORD = "https://discord.gg/yehFuUEX46"
 MAIL = '<a href="mailto:destek@cashfather.games">destek@cashfather.games</a>'
 
@@ -132,7 +135,9 @@ class Page:
         return re.sub(r"\{(\w+)\}", lambda m: self.names.get(m[1], m[0]), value)
 
     def fill(self, template):
-        special = {"manchester": self.t["o6"].replace("{0}", self.names["manchester"]), "home": self.home, "pic": self.pic, "pick": self.pick() if self.page == "home" else ""}
+        special = {"manchester": self.t["o6"].replace("{0}", self.names["manchester"]), "home": self.home, "pic": self.pic, "kit": "%.1f" % (os.path.getsize(os.path.join(W, "basin", "cash-father-press-kit.zip")) / 1e6), "scenes": "" if self.code == "tr" else "en/",
+                   "mrent": "200 000" if self.code == "tr" else "100 000",   # what each language's picture of the little game's table says at Manchester
+                   "pick": self.pick() if self.page == "home" else ""}
 
         def one(m):
             key, _, arg = m[1].partition(":")
@@ -141,15 +146,16 @@ class Page:
             if key == "w":
                 return self.word(arg)
             return special[key] if key in special else self.text(key, arg)
-        return re.sub(r"\{\{([^}]+)\}\}", one, template)
+        page = re.sub(r"\{\{([^}]+)\}\}", one, template)
+        return re.sub(r"(<h[1-3]>[^<]*)\bDiscord\b", r'\1<span lang="en">Discord</span>', page)   # Turkish capitals would make it "DİSCORD"
 
     def word(self, key):
         """A word of the preview: the site's own text, or the game's word under the same name."""
         return self.t[key] if key in self.t else self.names[key]
 
     def pick(self):
-        return "".join('<button type="button" class="%s" data-who="%s" data-name="%s" data-line="%s" aria-label="%s" aria-pressed="%s"><img src="/deneme/r/%s.webp" alt="" width="60" height="150"></button>'
-                       % (w, w, esc(self.names[w]), esc(self.t["s%d" % (i + 1)]), esc(self.names[w]), "true" if i == 0 else "false", w) for i, w in enumerate(WHO))
+        return "".join('<button type="button" data-who="%s" data-name="%s" data-line="%s" aria-label="%s" aria-pressed="%s"><img src="/img/kisi/%s.webp" alt="" width="%d" height="760" loading="lazy" decoding="async"></button>'
+                       % (w, esc(self.names[w]), esc(self.t["s%d" % (WHO.index(w) + 1)]), esc(self.names[w]), "true" if w == "baron" else "false", w, FIGURE[w]) for w in STAND)
 
     # ---------- the head ----------
     def title(self):
@@ -170,7 +176,7 @@ class Page:
         link = "https://fonts.googleapis.com/css2?" + "&amp;".join("family=" + f for f in asked) + "&amp;display=swap"
         out = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="%s" rel="stylesheet">' % link
         if self.page == "play" and self.group in ("japan", "korea", "china", "taiwan"):
-            head = '"Anton", ' + head   # the sums keep Anton's narrow numbers: their own letters' numbers are twice as wide
+            head = '"Besley", ' + head   # the sums keep the game's own numbers
         if self.group != "latin":
             style = ":root:root{--head:%s;--hw:%d;--body:%s;--hl:%s}" % (head, weight, body, line)
         else:
@@ -223,7 +229,7 @@ class Page:
         if self.page == "home":
             out += ['<meta property="og:video" content="%s/video/cash-father-trailer.mp4">' % SITE, '<meta property="og:video:type" content="video/mp4">',
                     '<meta property="og:video:width" content="1920">', '<meta property="og:video:height" content="1080">']
-        out += ['<meta name="twitter:card" content="summary_large_image">', '<meta name="theme-color" content="#17100f">',
+        out += ['<meta name="twitter:card" content="summary_large_image">', '<meta name="theme-color" content="#100d0c">',
                 '<link rel="icon" href="/img/favicon.png?v=2">', '<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">', fonts]
         out.append(extra if extra else '<link rel="stylesheet" href="/styles.css?v=%s">' % VERSION)
         return "\n".join(out) + style + '\n<script type="application/ld+json">%s</script>\n</head>\n' % self.data()
@@ -241,8 +247,8 @@ class Page:
         else:
             logo, links = h, [(h, "a9"), (h + "press/", "a10"), (h + "updates/", "a7")]
         nav = "\n".join('    <a href="%s"%s>%s</a>' % (a, ' class="on"' if a == h + self.path and self.page != "home" else "", t[k]) for a, k in links)
-        discord = "" if self.page == "home" else '\n  <a class="btn btn-discord btn-small" href="%s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="%s"/></svg><span>Discord</span></a>' % (DISCORD, read(os.path.join(K, "sablon", "discord.txt")).strip())
-        return ('<header class="bar">\n  <a class="bar-logo" href="%s" dir="ltr"><img src="/img/favicon.png?v=2" alt="" width="32" height="32"><span>CASH FATHER</span></a>\n  <nav class="bar-links">\n%s\n  </nav>%s\n'
+        discord = "" if self.page == "home" else '\n  <a class="btn btn-discord btn-red btn-small" href="%s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="%s"/></svg><span lang="en">Discord</span></a>' % (DISCORD, read(os.path.join(K, "sablon", "discord.txt")).strip())
+        return ('<header class="bar">\n  <a class="bar-logo" href="%s" dir="ltr"><img src="/img/favicon.png?v=2" alt="" width="38" height="38"><span>CASH FATHER</span></a>\n  <nav class="bar-links">\n%s\n  </nav>%s\n'
                 '  <button class="menu-key" type="button" aria-label="%s" aria-expanded="false"><span></span></button>\n  %s\n</header>\n') % (logo, nav, discord, esc(t["a11"]), self.languages())
 
     def foot(self):
