@@ -4,45 +4,25 @@
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $$ = function (q, root) { return Array.prototype.slice.call((root || document).querySelectorAll(q)); };
 
-  // ---------- Language: a saved choice, else the browser's (Turkish for Turkish, English for everyone else). ----------
-  var saved = null;
-  try { saved = localStorage.getItem("lang"); } catch (e) {}
-  var lang = saved || ((navigator.language || "tr").toLowerCase().indexOf("tr") === 0 ? "tr" : "en");
-
-  // The game's pictures: Turkish ones in img/, English ones (the game run in English) in img/en/.
-  function local(path, en) {
-    path = (path || "").replace(/^img\/en\//, "img/");
-    return en ? path.replace(/^img\//, "img/en/") : path;
+  // ---------- Every language has pages of its own; the menu's choice is kept, so that cashfather.games opens in it. ----------
+  var langs = document.querySelector(".langs");
+  if (langs) {
+    langs.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-lang]");
+      if (!a) return;
+      try { localStorage.setItem("lang", a.getAttribute("data-lang")); } catch (err) {}
+      if (location.hash) a.hash = location.hash;
+    });
+    document.addEventListener("click", function (e) { if (langs.open && !langs.contains(e.target)) langs.open = false; });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") langs.open = false; });
   }
-  function pictures() {
-    var en = lang === "en";
-    $$("[data-big]").forEach(function (link) { link.setAttribute("href", local(link.getAttribute("href"), en)); });
-    $$("img[data-src]").forEach(function (img) { img.src = local(img.getAttribute("data-src"), en); });
-  }
-  // Once the page is in, the other language's pictures and the large ones load quietly,
-  // so that a change of language or a click on a picture shows at once.
+  // The large pictures load quietly once the page is in, so that a click on one shows it at once.
   var kept = [];
   window.addEventListener("load", function () {
-    var later = [];
-    $$("img[data-src]").forEach(function (img) { later.push(local(img.getAttribute("data-src"), lang !== "en")); });
-    $$("[data-big]").forEach(function (link) {
-      later.push(local(link.getAttribute("href"), false), local(link.getAttribute("href"), true));
-    });
     setTimeout(function () {
-      later.forEach(function (src) { var i = new Image(); i.decoding = "async"; i.src = src; kept.push(i); });
-    }, 400);
+      $$("[data-big]").forEach(function (link) { var i = new Image(); i.decoding = "async"; i.src = link.getAttribute("href"); kept.push(i); });
+    }, 1500);
   });
-  function apply() { html.lang = lang; pictures(); }
-  apply();
-
-  var button = document.querySelector(".lang");
-  if (button) {
-    button.addEventListener("click", function () {
-      lang = html.lang === "tr" ? "en" : "tr";
-      apply();
-      try { localStorage.setItem("lang", lang); } catch (e) {}
-    });
-  }
 
   // ---------- The bar turns solid once the page moves, and marks the section on screen. ----------
   var bar = document.querySelector(".bar");
@@ -188,16 +168,15 @@
     var who = b.getAttribute("data-who"), man = hero.querySelector(".hero-man");
     hero.className = "hero " + who;
     $$("[data-who]").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
-    man.src = "deneme/r/" + who + ".webp";
+    man.src = "/deneme/r/" + who + ".webp";
     says.firstChild.textContent = b.getAttribute("data-name");
-    says.lastChild.textContent = b.getAttribute("data-" + html.lang);
+    says.lastChild.textContent = b.getAttribute("data-line");
     if (!quiet && !still && man.animate) man.animate([{ transform: "translateX(30%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 480, easing: "cubic-bezier(.2,.9,.25,1)" });
   }
   function chosen() { return hero.querySelector('[data-who][aria-pressed="true"]'); }
   if (hero) {
     $$("[data-who]").forEach(function (b) { b.addEventListener("click", function () { choose(b); }); });
     choose(chosen(), true);
-    if (button) button.addEventListener("click", function () { choose(chosen(), true); });
   }
 
   // ---------- The small preview opens in its place on a computer, and on a page of its own on a phone. ----------
@@ -207,12 +186,8 @@
       if (window.innerWidth < 900) return;
       e.preventDefault();
       var f = document.createElement("iframe");
-      f.src = "deneme/"; f.title = "CASH FATHER"; f.allow = "autoplay; fullscreen";
+      f.src = demo.getAttribute("href"); f.title = "CASH FATHER"; f.allow = "autoplay; fullscreen";
       demo.parentElement.replaceChildren(f);
-    });
-    if (button) button.addEventListener("click", function () {
-      var f = document.querySelector(".demo-box iframe");
-      if (f) f.contentWindow.location.reload();
     });
   }
 
