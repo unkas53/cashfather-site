@@ -81,30 +81,23 @@
   var cards = $(".cards"), way = html.dir === "rtl" ? -1 : 1;
   $$("[data-cards]").forEach(function (b) { b.addEventListener("click", function () { cards.scrollBy({ left: b.dataset.cards * way * cards.clientWidth * 0.8, behavior: smooth }); }); });
 
-  // ---------- The films and pictures: one large, the others small beside it. A film loads only when its key is pressed. ----------
-  var watch = $(".watch");
-  if (watch) {
-    var big = $(".big", watch), row = $(".thumbs", watch), small = $$("button", row), cap = $(".cap", watch), now = 0;
-    var show = function (i, play) {
-      now = (i + small.length) % small.length;
-      var b = small[now], name = b.getAttribute("aria-label"), e;
-      press(small, b);
-      cap.children[0].textContent = name; cap.children[1].textContent = b.dataset.line;
-      if (!b.classList.contains("film")) { e = new Image(); e.src = b.dataset.big; e.alt = name; }
-      else if (play) { e = document.createElement("video"); e.controls = e.playsInline = e.autoplay = true; e.poster = $("img", b).src; e.src = b.dataset.big; }
-      else {
-        e = document.createElement("button"); e.type = "button"; e.className = "go"; e.setAttribute("aria-label", name + ": " + watch.dataset.play);
-        var cover = new Image(); cover.src = $("img", b).src; cover.alt = ""; e.appendChild(cover);
-        e.addEventListener("click", function () { show(now, true); });
-      }
-      big.replaceChildren(e);
-      if (row.scrollWidth > row.clientWidth) row.scrollBy({ left: b.getBoundingClientRect().left + b.offsetWidth / 2 - row.getBoundingClientRect().left - row.clientWidth / 2, behavior: smooth });
+  // ---------- The first screen: the flight over the table in six acts. The line over an act's name fills as it plays, a press goes to it. ----------
+  var flight = $(".flight video"), acts = $$(".acts button");
+  if (flight && acts.length) {
+    var tick = function () {
+      var t = flight.currentTime;
+      acts.forEach(function (b) {
+        var a = +b.dataset.from, z = +b.dataset.to;
+        b.classList.toggle("on", t >= a && t < z);
+        b.style.setProperty("--p", Math.max(0, Math.min(1, (t - a) / (z - a))));
+      });
+      if (!flight.paused) requestAnimationFrame(tick);
     };
-    small.forEach(function (b, i) { b.addEventListener("click", function () { show(i, true); }); });
-    $(".prev", watch).addEventListener("click", function () { show(now - 1); });
-    $(".next", watch).addEventListener("click", function () { show(now + 1); });
-    $$("[data-trailer]").forEach(function (b) { b.addEventListener("click", function () { show(0, true); }); });
-    show(0);
+    flight.addEventListener("playing", tick);
+    acts.forEach(function (b) { b.addEventListener("click", function () {
+      if (!flight.src) { flight.src = flight.getAttribute("data-film").replace(".mp4", "-k.mp4"); flight.classList.add("live"); }
+      flight.currentTime = +b.dataset.from + 0.05; flight.play();
+    }); });
   }
 
   // ---------- The eight characters: the chosen one says their line in a balloon over their head. ----------
@@ -133,21 +126,36 @@
   window.addEventListener("load", measure);
   if (document.fonts) document.fonts.ready.then(measure);
 
-  // ---------- The pictures of the update notes open large over the page, with keys to go through them. ----------
+  // ---------- Films and pictures open large over the page, with keys to go through them. ----------
   var over = $(".light");
   if (!over) return;
-  var large = $("img", over), shots = $$("a[data-big]"), here = 0, opener = null;
-  function open(i) { here = (i + shots.length) % shots.length; large.src = shots[here].getAttribute("href"); large.alt = $("img", shots[here]).alt; over.hidden = false; }
-  function close() { over.hidden = true; large.removeAttribute("src"); if (opener) opener.focus({ preventScroll: true }); }
-  shots.forEach(function (a, i) { a.addEventListener("click", function (e) { e.preventDefault(); opener = a; open(i); $(".close", over).focus(); }); });
+  var large = $("img", over), film = $("video", over), shots = $$("[data-film-big], a[data-big]"), here = 0, opener = null;
+  function open(i) {
+    here = (i + shots.length) % shots.length;
+    var s = shots[here], src = s.getAttribute("data-film-big"), pic = $("img", s);
+    if (film) { film.pause(); film.hidden = !src; }
+    large.hidden = !!src;
+    if (src) { film.poster = pic.src; film.src = src; film.play().catch(function () {}); }
+    else { if (film) film.removeAttribute("src"); large.src = s.getAttribute("href"); large.alt = pic.alt; }
+    if (over.hidden) { over.hidden = false; if (flight) flight.pause(); $(".close", over).focus(); }
+  }
+  function close() {
+    over.hidden = true; large.removeAttribute("src");
+    if (film) { film.pause(); film.removeAttribute("src"); film.load(); }
+    if (opener) opener.focus({ preventScroll: true });
+    if (flight && flight.src && !still && flight.getBoundingClientRect().bottom > 0) flight.play();
+  }
+  shots.forEach(function (a, i) { a.addEventListener("click", function (e) { e.preventDefault(); opener = a; open(i); }); });
+  $$("[data-play]").forEach(function (b) { b.addEventListener("click", function () { opener = b; open(+b.dataset.play); }); });
   over.addEventListener("click", function (e) {
     if (e.target.closest(".prev")) open(here - 1);
     else if (e.target.closest(".next")) open(here + 1);
-    else if (e.target !== large) close();
+    else if (e.target !== large && e.target !== film) close();
   });
   document.addEventListener("keydown", function (e) {
     if (over.hidden) return;
     if (e.key === "Escape") close();
+    if (e.target === film) return;   // the arrows wind the film
     if (e.key === "ArrowLeft") open(here - way);
     if (e.key === "ArrowRight") open(here + way);
   });

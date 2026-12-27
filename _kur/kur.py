@@ -11,8 +11,8 @@ import html, io, json, os, re, sys
 
 K = os.path.dirname(os.path.abspath(__file__)); W = os.path.dirname(K)
 SITE = "https://cashfather.games"
-VERSION = "26"        # of styles.css and main.js: raise it when either changes
-CHANGED = "2026-12-27"
+VERSION = "27"        # of styles.css and main.js: raise it when either changes
+CHANGED = "2026-12-28"
 
 # code of the texts, folder, lang=, hreflangs, Open Graph's locale, the language's own name, short name on the key, group of letters
 LANGS = [
@@ -64,7 +64,7 @@ FONTS = {
 }
 # how wide a heading's letter is beside Besley's, and how many of Besley's letters fit on a line of the first screen
 WIDE = {"latin": 1, "viet": .86, "slav": 1.04, "arab": .62, "thai": .8, "japan": 1.28, "korea": 1.2, "china": 1.28, "taiwan": 1.28}
-LINE = 17.5
+LINE = 24
 DAY, NIGHT = "#fbf8f7", "#2e325f"   # the bar's colour, which phones take for the browser's own edge
 TIGHT = ("de", "es", "esla", "fr", "it", "hu", "ptbr", "ro", "ru")   # the languages whose links in the bar are too wide for a phone (measured), set a little smaller there
 WINNER = 8   # the same for the words beside the winner in the little game
@@ -76,10 +76,12 @@ STAND = ["ada", "kaan", "leyla", "necdet", "baron", "ece", "aras", "deniz"]   # 
 FIGURE = {"ece": 295, "baron": 414, "ada": 295, "deniz": 293, "leyla": 329, "aras": 336, "kaan": 356, "necdet": 411}
 # How to play: where the seven numbers stand on the picture of the table (% of its width and height); k6 to k19 are their titles and texts
 STEPS = [(49.2, 81), (39.2, 58), (40.3, 23), (17.2, 40), (82.6, 42.5), (50.8, 11), (67.6, 76)]
-# The films and pictures to look through: kind, file, small picture, the texts of its title and its second line
-MEDIA = [("film", "/video/cash-father-trailer.mp4", "/img/fragman-kapak-2.webp", "h13", "h14"), ("film", "/video/cash-father-gameplay.mp4", "/img/oynanis-kapak-2.webp", "h15", "h16")] + [
-    ("", n + ".webp", n + ("" if n in ("gece", "adlar") else "-k") + ".webp", title, line) for n, title, line in (
-        ("masa", "p24", "h17"), ("sehir", "i1", ""), ("kartlar", "i3", ""), ("takas", "i4", ""), ("karnaval", "h19", ""), ("polis", "i5", ""), ("gece", "h27", ""), ("adlar", "n22", ""), ("yakin", "i8", ""), ("final", "i9", ""))]
+# The first screen's film is the trailer's clean flight: where its six acts begin and end (seconds); c1 to c6 are their names
+ACTS = [(0, 7.2), (7.2, 11.4), (11.4, 21.3), (21.3, 34.2), (34.2, 42.6), (42.6, 51.4)]
+# The films: file, cover, title, seconds, the text that describes it to search engines. Then the pictures under them.
+FILMS = [("trailer", "fragman", "h13", 56, "x4"), ("mix", "karisik", "f1", 63, ""), ("gameplay-short", "son-tur", "f2", 78, ""), ("gameplay", "oynanis", "h15", 241, "x5")]
+FILMED = "2026-12-28"
+SHOTS = [("masa", "p24"), ("sehir", "i1"), ("kartlar", "i3"), ("takas", "i4"), ("karnaval", "h19"), ("polis", "i5"), ("gece", "h27"), ("adlar", "n22"), ("yakin", "i8"), ("final", "i9")]
 ICONS = dict(line.split("=", 1) for line in io.open(os.path.join(K, "sablon", "simgeler.txt"), encoding="utf-8").read().strip().split("\n"))
 DISCORD = "https://discord.gg/yehFuUEX46"
 MAIL = '<a href="mailto:destek@cashfather.games">destek@cashfather.games</a>'
@@ -140,6 +142,8 @@ class Page:
             return value.replace("{0}", arg)
         if arg:                                             # a text with a December date in it
             return value.replace("{0}", self.text("dt", arg))
+        if key == "h1":
+            return "".join("<span>%s</span>" % line for line in value.split("<br>"))
         if key == "g17":
             return value.replace("{0}", MAIL)
         return re.sub(r"\{(\w+)\}", lambda m: self.names.get(m[1], m[0]), value)
@@ -149,7 +153,7 @@ class Page:
                    "mrent": "200 000" if self.code == "tr" else "100 000",   # what each language's picture of the little game's table says at Manchester
                    }
         if self.page == "home":
-            special.update(pick=self.pick(), pins=self.pins(), steps=self.steps(), cards=self.cards(), media=self.media(), faq=self.faq(), size=' style="--s:.7"' if len(self.t["h37"]) > 16 else "")
+            special.update(pick=self.pick(), pins=self.pins(), steps=self.steps(), cards=self.cards(), acts=self.acts(), films=self.films(), shots=self.shots(), faq=self.faq(), size=' style="--s:.7"' if len(self.t["h37"]) > 16 else "")
 
         def one(m):
             key, _, arg = m[1].partition(":")
@@ -184,13 +188,16 @@ class Page:
         return "".join('<li class="card" style="background-image:url(/img/kart/zemin-%s.webp)%s"><img src="/img/kart/%s.webp" alt="" width="340" height="335" loading="lazy" decoding="async"><b>%s</b><span>%s</span></li>'
                        % (colour, size(name, effect), kind, name, effect) for kind, colour, name, effect in CARDS[self.code])
 
-    def media(self):
-        out = []
-        for i, (kind, big, small, title, line) in enumerate(MEDIA):
-            where = "" if kind else self.pic
-            out.append('<button type="button"%s data-big="%s" data-line="%s" aria-label="%s" aria-pressed="%s"><img src="%s" alt="" width="160" height="90" loading="lazy" decoding="async"></button>'
-                       % (' class="film"' if kind else "", where + big, esc(self.t[line]) if line else "", esc(self.t[title]), "true" if i == 0 else "false", where + small))
-        return "".join(out)
+    def acts(self):
+        return "".join('<button type="button" data-from="%s" data-to="%s"><i><i></i></i>%s</button>' % (a, b, self.t["c%d" % (i + 1)]) for i, (a, b) in enumerate(ACTS))
+
+    def films(self):
+        return "".join('<button type="button" data-film-big="/video/cash-father-%s.mp4?v=3" class="film"><img src="/img/film-%s.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span><b>%s</b> <small dir="ltr">%d:%02d</small></span></button>'
+                       % (name, cover, self.t[title], s // 60, s % 60) for name, cover, title, s, _ in FILMS)
+
+    def shots(self):
+        return "".join('<a data-big href="%s%s.webp"><img src="%s%s.webp" alt="%s" width="800" height="450" loading="lazy" decoding="async"></a>'
+                       % (self.pic, n, self.pic, n + ("" if n in ("gece", "adlar") else "-k"), esc(self.t[title])) for n, title in SHOTS)
 
     def questions(self):
         return [(self.t["k%d" % (24 + 2 * i)], self.t["k%d" % (25 + 2 * i)]) for i in range(4)]
@@ -241,10 +248,9 @@ class Page:
              "playMode": ["MultiPlayer", "SinglePlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 2, "maxValue": 8}, "inLanguage": languages,
              "author": {"@type": "Organization", "name": "GAGARA GOGO Interactive"},
              "screenshot": [SITE + self.pic + n + ".webp" for n in ("masa", "sehir", "kartlar", "takas", "karnaval", "gece")], "trailer": {"@id": me + "#trailer"}},
-            {"@type": "VideoObject", "@id": me + "#trailer", "name": "CASH FATHER - " + t["h13"], "description": t["x4"], "thumbnailUrl": SITE + "/img/fragman-kapak-2.webp",
-             "contentUrl": SITE + "/video/cash-father-trailer.mp4", "uploadDate": "2026-12-11T21:00:00+03:00", "duration": "PT57S"},
-            {"@type": "VideoObject", "@id": me + "#gameplay", "name": "CASH FATHER - " + t["h15"], "description": t["x5"], "thumbnailUrl": SITE + "/img/oynanis-kapak-2.webp",
-             "contentUrl": SITE + "/video/cash-father-gameplay.mp4", "uploadDate": "2026-12-11T21:00:00+03:00", "duration": "PT4M13S"},
+        ] + [
+            {"@type": "VideoObject", "@id": me + ("#trailer" if name == "trailer" else "#gameplay"), "name": "CASH FATHER - " + t[title], "description": t[text], "thumbnailUrl": SITE + "/img/film-%s.webp" % cover,
+             "contentUrl": SITE + "/video/cash-father-%s.mp4" % name, "uploadDate": FILMED + "T02:30:00+03:00", "duration": "PT%dM%dS" % (s // 60, s % 60)} for name, cover, title, s, text in FILMS if text
         ]
         if self.page != "home":
             graph = [{"@type": "WebPage", "@id": self.url, "url": self.url, "name": self.title(), "description": self.description(), "inLanguage": self.lang,
@@ -285,7 +291,7 @@ class Page:
     def bar(self):
         t, h = self.t, self.home
         top = "" if self.page == "home" else h
-        links = [(top + "#how", t["k1"]), (top + "#cards", self.names["cards"]), (top + "#watch", t["k2"]), (top + "#news" if self.page == "home" else h + "updates/", t["k3"]), (top + "#help", t["a8"])]
+        links = [(top + "#watch", t["k2"]), (top + "#how", t["k1"]), (top + "#cards", self.names["cards"]), (top + "#news" if self.page == "home" else h + "updates/", t["k3"]), (top + "#help", t["a8"])]
         nav = "".join('<a href="%s"%s>%s</a>' % (a, ' class="on"' if self.page == "updates" and a.endswith("updates/") else "", w) for a, w in links)
         return ('<header class="bar"><div class="w">\n  <a class="brand" href="%s" dir="ltr"><img src="/img/favicon.png?v=2" alt="" width="44" height="44">CASH FATHER</a>\n  <nav class="links"%s>%s</nav>\n  %s\n'
                 '  <button class="round" id="light" type="button" aria-label="%s">%s%s</button>\n  <a class="btn btn-red" href="%splay/" aria-label="%s"><span class="long">%s</span><span class="short">%s</span></a>\n</div></header>\n'
@@ -341,10 +347,11 @@ def sitemap():
             out.append("<url><loc>%s</loc><lastmod>%s</lastmod>" % (p.url, CHANGED))
             if page == "home":
                 out += ["<image:image><image:loc>%s</image:loc></image:image>" % (SITE + i) for i in ["/img/paylasim.jpg"] + [p.pic + n + ".webp" for n in ("masa", "gece", "karnaval", "sehir", "kartlar", "final")]]
-                for name, text, key, cover, seconds in (("trailer", "x4", "h13", "fragman", 57), ("gameplay", "x5", "h15", "oynanis", 253)):
-                    out.append("<video:video><video:thumbnail_loc>%s/img/%s-kapak-2.webp</video:thumbnail_loc><video:title>CASH FATHER - %s</video:title><video:description>%s</video:description>"
-                               "<video:content_loc>%s/video/cash-father-%s.mp4</video:content_loc><video:duration>%d</video:duration><video:publication_date>2026-12-11</video:publication_date></video:video>"
-                               % (SITE, cover, html.escape(t[key]), html.escape(t[text]), SITE, name, seconds))
+                for name, cover, title, seconds, text in FILMS:
+                    if text:
+                        out.append("<video:video><video:thumbnail_loc>%s/img/film-%s.webp</video:thumbnail_loc><video:title>CASH FATHER - %s</video:title><video:description>%s</video:description>"
+                                   "<video:content_loc>%s/video/cash-father-%s.mp4</video:content_loc><video:duration>%d</video:duration><video:publication_date>%s</video:publication_date></video:video>"
+                                   % (SITE, cover, html.escape(t[title]), html.escape(t[text]), SITE, name, seconds, FILMED))
             if page == "press":
                 out.append("<image:image><image:loc>%s/basin/cash-father-key-art.jpg</image:loc></image:image>" % SITE)
             out.append("</url>")
