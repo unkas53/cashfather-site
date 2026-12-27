@@ -1,9 +1,15 @@
-<main class="room">
-  <div class="scene"><img src="/img/sahne/oda.webp" alt="" width="1920" height="1080"></div>
-  <div class="room-head"><h1>{{t3}}</h1><p>{{u2}}</p></div>
+<main class="page"><div class="w">
+  <h1>{{t3}}</h1>
+  <p class="lead">{{u2}}</p>
+  <nav class="dates" aria-label="{{t3}}">
+    <a href="#2026-12-26"><time datetime="2026-12-26">{{dt:26}}</time><b>{{n0}}</b></a>
+    <a href="#2026-12-24"><time datetime="2026-12-24">{{dt:24}}</time><b>{{h32}}</b></a>
+    <a href="#2026-12-14"><time datetime="2026-12-14">{{dt:14}}</time><b>{{w0}}</b></a>
+    <a href="#2026-12-11"><time datetime="2026-12-11">{{dt:11}}</time><b>{{y0}}</b></a>
+  </nav>
 
-  <!-- A new note goes here, above the others: copy an <article class="note win"> and change it. -->
-  <article class="note win" id="2026-12-26">
+  <!-- A new note goes here, above the others: copy an <article class="note paper"> and change it, and add its date to the row of dates. -->
+  <article class="note paper" id="2026-12-26">
     <div class="note-head">
       <span class="note-tag">{{u3}}</span>
       <time datetime="2026-12-26">{{dt:26}}</time>
@@ -26,10 +32,10 @@
         <li>{{n12}}</li>
       </ul>
     <div class="note-pics">
-      <figure><div class="pic film"><img src="/img/notlar/{{scenes}}2026-12-26-dozer.webp" alt="{{n18}}" width="1280" height="720" loading="lazy" decoding="async"><video data-film="/video/not/{{scenes}}dozer.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><figcaption>{{n18}}</figcaption></figure>
-      <figure><div class="pic film"><img src="/img/notlar/{{scenes}}2026-12-26-vinc.webp" alt="{{n19}}" width="1280" height="720" loading="lazy" decoding="async"><video data-film="/video/not/{{scenes}}vinc.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><figcaption>{{n19}}</figcaption></figure>
-      <figure><div class="pic film"><img src="/img/notlar/{{scenes}}2026-12-26-kalkan.webp" alt="{{n20}}" width="1280" height="720" loading="lazy" decoding="async"><video data-film="/video/not/{{scenes}}kalkan.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><figcaption>{{n20}}</figcaption></figure>
-      <figure><div class="pic film"><img src="/img/notlar/{{scenes}}2026-12-26-parasut.webp" alt="{{n21}}" width="1280" height="720" loading="lazy" decoding="async"><video data-film="/video/not/{{scenes}}parasut.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><figcaption>{{n21}}</figcaption></figure>
+      <figure><div class="pic"><img src="/img/notlar/{{scenes}}2026-12-26-dozer.webp" alt="{{n18}}" width="1280" height="720" loading="lazy" decoding="async"><video data-film="/video/not/{{scenes}}dozer.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><figcaption>{{n18}}</figcaption></figure>
+      <figure><div class="pic"><img src="/img/notlar/{{scenes}}2026-12-26-vinc.webp" alt="{{n19}}" width="1280" height="720" loading="lazy" decoding="async"><video data-film="/video/not/{{scenes}}vinc.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><figcaption>{{n19}}</figcaption></figure>
+      <figure><div class="pic"><img src="/img/notlar/{{scenes}}2026-12-26-kalkan.webp" alt="{{n20}}" width="1280" height="720" loading="lazy" decoding="async"><video data-film="/video/not/{{scenes}}kalkan.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><figcaption>{{n20}}</figcaption></figure>
+      <figure><div class="pic"><img src="/img/notlar/{{scenes}}2026-12-26-parasut.webp" alt="{{n21}}" width="1280" height="720" loading="lazy" decoding="async"><video data-film="/video/not/{{scenes}}parasut.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><figcaption>{{n21}}</figcaption></figure>
     </div>
     <figure><a class="pic" href="{{pic}}adlar.webp" data-big><img src="{{pic}}adlar.webp" alt="{{n22}}" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>{{n22}}</figcaption></figure>
     <h3>{{u5}}</h3>
@@ -42,7 +48,7 @@
     <figure><a class="pic" href="{{pic}}menu.webp" data-big><img src="{{pic}}menu.webp" alt="{{n23}}" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>{{n23}}</figcaption></figure>
   </article>
 
-  <article class="note win" id="2026-12-24">
+  <article class="note paper" id="2026-12-24">
     <div class="note-head">
       <span class="note-tag">{{u3}}</span>
       <time datetime="2026-12-24">{{dt:24}}</time>
@@ -81,7 +87,7 @@
     <figure><a class="pic" href="{{pic}}masa.webp" data-big><img src="{{pic}}masa.webp" alt="{{v20}}" width="1600" height="900" decoding="async" loading="lazy"></a><figcaption>{{v20}}</figcaption></figure>
   </article>
 
-  <article class="note win" id="2026-12-14">
+  <article class="note paper" id="2026-12-14">
     <div class="note-head">
       <span class="note-tag">{{u3}}</span>
       <time datetime="2026-12-14">{{dt:14}}</time>
@@ -108,7 +114,7 @@
     <figure><a class="pic" href="/img/notlar/2026-12-14-masa.webp" data-big><img src="/img/notlar/2026-12-14-masa.webp" alt="{{w12}}" width="1600" height="900" loading="lazy" decoding="async"></a></figure>
   </article>
 
-  <article class="note win" id="2026-12-11">
+  <article class="note paper" id="2026-12-11">
     <div class="note-head">
       <span class="note-tag">{{u3}}</span>
       <time datetime="2026-12-11">{{dt:11}}</time>
@@ -132,4 +138,6 @@
         <li>{{y11}}</li>
       </ul>
   </article>
-</main>
+</div></main>
+
+<div class="light" hidden><button class="round arrow prev" type="button" aria-label="{{a15}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button><img alt=""><button class="round arrow next" type="button" aria-label="{{a16}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button><button class="round close" type="button" aria-label="{{a14}}">×</button></div>

@@ -82,23 +82,25 @@
 <meta property="og:image" content="https://cashfather.games/img/paylasim.jpg?v=3">
 <meta property="og:url" content="https://cashfather.games/no/play/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#100d0c">
+<meta name="theme-color" content="#fbf8f7">
+<script>try{if(localStorage.night==='1'){document.documentElement.classList.add('night');document.querySelector('[name=theme-color]').content='#2e325f'}}catch(e){}</script>
 <link rel="icon" href="/img/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Besley:wght@800&amp;family=Figtree:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-:root{--head:"Besley","Besley Site",Rockwell,Georgia,serif;--hw:800;--hl:1.08;--caps:uppercase;--body:"Figtree",system-ui,sans-serif;color-scheme:dark;--krem:#fff1da;--gold:#f2c24e}
+:root{--head:"Besley","Besley Site",Rockwell,Georgia,serif;--hw:800;--hl:1.08;--caps:uppercase;--body:"Figtree",system-ui,sans-serif;color-scheme:dark;--krem:#fff1da;--gold:#f2c24e;--bg:#e9e2e0;--paper:#fbf8f7;--ink:#281a1e;--line:#281a1e22}
+.night{--bg:#22254b;--paper:#2e325f;--ink:#f6f1ea;--line:#ffffff26}   /* the site's day and night, as in styles.css */
 @font-face{font-family:"Besley Site";src:url("/yazi/besley-800.ttf") format("truetype");font-weight:800;font-display:swap}
 .kirmizi{--c:#c8161d}.mavi{--c:#2560a8}.sari{--c:#e0a21c}.yesil{--c:#2f8f4e}
-*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#100d0c;color:var(--krem);font:600 30px/1.3 var(--body)}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--krem);font:600 30px/1.3 var(--body)}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:5px solid #fff;outline-offset:5px;border-radius:18px}
 #kap{position:fixed;inset:0 0 54px 0}#sah{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;background:#000;user-select:none}
-#alt{position:fixed;left:0;right:0;bottom:0;height:54px;display:flex;gap:4px;align-items:center;justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding:0 8px;border-top:2px solid #8d6320;background:linear-gradient(#2a2521,#14100e)}
-#alt button,#alt a{font-size:16px;height:40px;padding:0 14px;border-radius:12px;flex:none;color:#d9c9b0}#alt button:hover,#alt a:hover{color:#fff}#alt button[aria-current=true],#alt a{background:linear-gradient(#e2323a,#a80d14);color:#fff}
-#alt a{display:flex;align-items:center;text-decoration:none;margin-inline-start:8px}.ic #alt a{display:none}
+#alt{position:fixed;left:0;right:0;bottom:0;height:54px;display:flex;gap:4px;align-items:center;justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding:0 10px;border-top:1px solid var(--line);background:var(--paper);color:var(--ink)}
+#alt button,#alt a{font-size:16px;font-weight:700;height:40px;padding:0 14px;border-radius:10px;flex:none}#alt button:hover{background:var(--line)}#alt button[aria-current=true]{background:#c8161d;color:#fff}
+#alt a{display:flex;align-items:center;gap:8px;text-decoration:none;margin-inline-end:10px;color:inherit;border:1.5px solid var(--line)}#alt a:hover{background:var(--line)}#alt a svg{width:16px}[dir=rtl] #alt a svg{scale:-1 1}.ic #alt a{display:none}
 h1,h2,.an{font:var(--hw) 100px/var(--hl) var(--head);margin:0;text-transform:var(--caps)}body{font-synthesis:none}
 h1,h2,.an,.altin{color:var(--gold);background:linear-gradient(#fff6c9 12%,#ffdf7c 40%,#f0b53c 56%,#cf8d20 76%,#f0c55e 96%) 0 0/100% calc(1em*var(--hl)) content-box;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #7a4210) drop-shadow(0 10px 14px #000a);padding:.06em .05em .1em}
 .s{position:absolute;inset:0;overflow:hidden;visibility:hidden}.s.on{visibility:visible}
@@ -252,7 +254,7 @@ const odeme=async k=>{if(mesgul)return;mesgul=1;$('kdip').style.display='none';t
 const atesle=async()=>{if(mesgul)return;mesgul=1;$('fdip').style.display='none';cal('missile_launch');const r=$('roket');await r.animate([{transform:'none'},{transform:'translate(1140px,900px)'}],{duration:900,easing:'cubic-bezier(.6,0,.9,.6)'}).finished;cal('missile_blast');$('pat').animate([{transform:'scale(1)',opacity:1},{transform:'scale(56)',opacity:1,offset:.45},{transform:'scale(68)',opacity:0}],{duration:900,easing:'ease-out'});
  $('fuze').animate([{transform:'none'},{transform:'translate(-22px,10px)'},{transform:'translate(18px,-9px)'},{transform:'translate(-10px,5px)'},{transform:'none'}],{duration:480});await bek(260);$('fada').src=src('lima-0');$('fkon').textContent="Dette skal du få betale for!";toz(850,700,18,190);cal('building_fall');await bek(500);await damga($('fdam'),"Jevnet med jorden!");await bek(1500);mesgul=0;git('son','kirmizi')};
 $('sec').innerHTML=Object.keys(K).map(k=>`<button class="${k}" data-kisi="${k}" aria-label="${K[k][0]}"><img src="${src('y-'+k)}" alt=""></button>`).join('');
-$('alt').innerHTML=[['acilis',"Start"],['masa',"Bord"],['sehir',"By"],['kira',"Leie"],['kartlar',"Kort"],['fuze',"Missil"],['son',"Vinner"]].map(a=>`<button data-git="${a[0]}">${a[1]}</button>`).join('')+'<button id="sus">'+"Lyd på"+'</button><a href="/no/">'+"Tilbake til siden"+'</a>';
+$('alt').innerHTML='<a href="/no/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>'+"Tilbake til siden"+'</a>'+[['acilis',"Start"],['masa',"Bord"],['sehir',"By"],['kira',"Leie"],['kartlar',"Kort"],['fuze',"Missil"],['son',"Vinner"]].map(a=>`<button data-git="${a[0]}">${a[1]}</button>`).join('')+'<button id="sus">'+"Lyd på"+'</button>';
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(b.id==='sus'){ses=!ses;b.textContent=ses?"Lyd på":"Lyd av"}
  else if(d.kisi)sec(d.kisi);else if(b.id==='basla'){bas();cal('ui_click');git('masa')}
