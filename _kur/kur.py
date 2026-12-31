@@ -11,8 +11,8 @@ import html, io, json, os, re, sys
 
 K = os.path.dirname(os.path.abspath(__file__)); W = os.path.dirname(K)
 SITE = "https://cashfather.games"
-VERSION = "27"        # of styles.css and main.js: raise it when either changes
-CHANGED = "2026-12-28"
+VERSION = "28"        # of styles.css, noscript.css, main.js and table.js: raise it when one of them changes
+CHANGED = "2026-12-31"
 
 # code of the texts, folder, lang=, hreflangs, Open Graph's locale, the language's own name, short name on the key, group of letters
 LANGS = [
@@ -62,26 +62,26 @@ FONTS = {
     "china": ([BESLEY, FIGTREE, "Noto+Serif+SC:wght@900", "Noto+Sans+SC:wght@500;700"], '"Noto Serif SC", "SimSun", serif', 900, '"Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif', 1.22),
     "taiwan": ([BESLEY, FIGTREE, "Noto+Serif+TC:wght@900", "Noto+Sans+TC:wght@500;700"], '"Noto Serif TC", "PMingLiU", serif', 900, '"Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif', 1.22),
 }
-# how wide a heading's letter is beside Besley's, and how many of Besley's letters fit on a line of the first screen
+# how wide a heading's letter is beside Besley's
 WIDE = {"latin": 1, "viet": .86, "slav": 1.04, "arab": .62, "thai": .8, "japan": 1.28, "korea": 1.2, "china": 1.28, "taiwan": 1.28}
-LINE = 24
-DAY, NIGHT = "#fbf8f7", "#2e325f"   # the bar's colour, which phones take for the browser's own edge
-TIGHT = ("de", "es", "esla", "fr", "it", "hu", "ptbr", "ro", "ru")   # the languages whose links in the bar are too wide for a phone (measured), set a little smaller there
-WINNER = 8   # the same for the words beside the winner in the little game
+DAY, NIGHT = "#d8d2d8", "#1c1f45"   # the sky, which phones take for the browser's own edge
+WINNER = 8   # how many of Besley's letters fit on a line beside the winner in the little game
 
 PAGES = [("home", ""), ("play", "play/"), ("updates", "updates/"), ("press", "press/"), ("privacy", "privacy/")]
 TITLES = {"press": ("t2", "d2"), "updates": ("t3", "d3"), "privacy": ("t4", "d4"), "play": ("t5", "d5")}
 WHO = ["ece", "baron", "ada", "deniz", "leyla", "aras", "kaan", "necdet"]   # s1 to s8 are their lines
-STAND = ["ada", "kaan", "leyla", "necdet", "baron", "ece", "aras", "deniz"]   # how they stand side by side, and their pictures' widths at 760 high
-FIGURE = {"ece": 295, "baron": 414, "ada": 295, "deniz": 293, "leyla": 329, "aras": 336, "kaan": 356, "necdet": 411}
-# How to play: where the seven numbers stand on the picture of the table (% of its width and height); k6 to k19 are their titles and texts
-STEPS = [(49.2, 81), (39.2, 58), (40.3, 23), (17.2, 40), (82.6, 42.5), (50.8, 11), (67.6, 76)]
-# The first screen's film is the trailer's clean flight: where its six acts begin and end (seconds); c1 to c6 are their names
-ACTS = [(0, 7.2), (7.2, 11.4), (11.4, 21.3), (21.3, 34.2), (34.2, 42.6), (42.6, 51.4)]
-# The films: file, cover, title, seconds, the text that describes it to search engines. Then the pictures under them.
+# The home page is the game's own table: a press on a place flies the camera there (table.js) and opens its window.
+# Each place: its window's id, its name's text, its picture, where its sign stands on the picture of the table (parts of its width and height), the sign hangs under its point
+PLACES = [("how", "k1", "kitap", .505, .80, False), ("characters", "m1", "kisiler", .485, .605, True), ("cards", "cards", "kart", .502, .215, False),
+          ("news", "k3", "otel", .335, .555, False), ("help", "m2", "kilit", .232, .40, False), ("discord", "", "mektup", .765, .40, False)]
+# The eight as they stand on the table, where their names hang, their seats' colours, and the text of the thing each is never without
+CAST = [("aras", .045, .232, "#7b3fb0", "m25"), ("kaan", .155, .224, "#2a9348", "m26"), ("deniz", .268, .232, "#2b5fc4", "m23"), ("necdet", .382, .232, "#d8262c", "m27"),
+        ("baron", .5, .232, "#b57f08", "m21"), ("ece", .608, .232, "#d63b72", "m20"), ("leyla", .722, .232, "#c95a0c", "m24"), ("ada", .835, .224, "#0f8d84", "m22")]
+PLAYED = ("missile", "airStrike", "demolish", "illegalFloor", "strike", "shield")   # the cards that are played on the table when pressed: video/masa/kart-<kind>.mp4
+STEPS = 7   # of how to play: k6 to k19 are their titles and texts, video/masa/tur-<n>.mp4 their films
+# The films: file, cover, title, seconds, the text that describes it to search engines
 FILMS = [("trailer", "fragman", "h13", 56, "x4"), ("mix", "karisik", "f1", 63, ""), ("gameplay-short", "son-tur", "f2", 78, ""), ("gameplay", "oynanis", "h15", 241, "x5")]
 FILMED = "2026-12-28"
-SHOTS = [("masa", "p24"), ("sehir", "i1"), ("kartlar", "i3"), ("takas", "i4"), ("karnaval", "h19"), ("polis", "i5"), ("gece", "h27"), ("adlar", "n22"), ("yakin", "i8"), ("final", "i9")]
 ICONS = dict(line.split("=", 1) for line in io.open(os.path.join(K, "sablon", "simgeler.txt"), encoding="utf-8").read().strip().split("\n"))
 DISCORD = "https://discord.gg/yehFuUEX46"
 MAIL = '<a href="mailto:destek@cashfather.games">destek@cashfather.games</a>'
@@ -142,8 +142,8 @@ class Page:
             return value.replace("{0}", arg)
         if arg:                                             # a text with a December date in it
             return value.replace("{0}", self.text("dt", arg))
-        if key == "h1":
-            return "".join("<span>%s</span>" % line for line in value.split("<br>"))
+        if key == "h1" and self.group not in ("japan", "korea", "china", "taiwan", "thai"):
+            return value.replace("<br>", " ")               # the title breaks where it fits; letters without spaces keep their break
         if key == "g17":
             return value.replace("{0}", MAIL)
         return re.sub(r"\{(\w+)\}", lambda m: self.names.get(m[1], m[0]), value)
@@ -153,7 +153,8 @@ class Page:
                    "mrent": "200 000" if self.code == "tr" else "100 000",   # what each language's picture of the little game's table says at Manchester
                    }
         if self.page == "home":
-            special.update(pick=self.pick(), pins=self.pins(), steps=self.steps(), cards=self.cards(), acts=self.acts(), films=self.films(), shots=self.shots(), faq=self.faq(), size=' style="--s:.7"' if len(self.t["h37"]) > 16 else "")
+            special.update(places=self.places(), people=self.people(), persons=self.persons(), faces=self.faces(), steps=self.steps(), played=self.cards(True), cards=self.cards(False), films=self.films(), faq=self.faq(),
+                           h1text=esc(self.text("h1").replace("<br>", "\n")).replace("\n", "&#10;"))
 
         def one(m):
             key, _, arg = m[1].partition(":")
@@ -170,40 +171,47 @@ class Page:
         return self.t[key] if key in self.t else self.names[key]
 
     # ---------- the parts of the home page that are made from lists ----------
-    def pick(self):
-        return "".join('<button type="button" data-line="%s" aria-pressed="%s"><img src="/img/kisi/%s.webp" alt="" width="%d" height="760" loading="lazy" decoding="async"><span>%s</span></button>'
-                       % (esc(self.text("q").replace("{0}", self.t["s%d" % (WHO.index(w) + 1)])), "true" if w == "necdet" else "false", w, FIGURE[w], esc(self.names[w])) for w in STAND)
+    def place(self, key):
+        return self.t[key] if key in self.t else self.names[key] if key else '<span lang="en">Discord</span>'   # Turkish capitals would make it "DİSCORD"
 
-    def pins(self):
-        return "".join('<button type="button" class="pin" style="left:%s%%;top:%s%%" data-x="%s" data-y="%s" aria-label="%d. %s" aria-pressed="%s">%d</button>'
-                       % (x, y, x, y, i + 1, esc(self.t["k%d" % (6 + 2 * i)]), "true" if i == 0 else "false", i + 1) for i, (x, y) in enumerate(STEPS))
+    def places(self):
+        return "".join('<a class="pin%s" href="#%s" data-go="%s" data-x="%s" style="left:%.1f%%;top:%.1f%%"><img src="/img/ui/i-%s.webp" alt="" width="200" height="200">%s</a>'
+                       % (" up" if up else "", i, i, x, x * 100, y * 100, icon, self.place(key)) for i, key, icon, x, y, up in PLACES)
+
+    def people(self):
+        return "".join('<button class="who" type="button" data-who="%d" style="left:%.1f%%;top:%.1f%%;--c:%s">%s</button>' % (i, x * 100, y * 100, colour, self.names[w]) for i, (w, x, y, colour, _) in enumerate(CAST))
+
+    def persons(self):
+        return "\n      ".join('<article class="person" data-name="%s"><h3>%s</h3><p>%s</p><dl><dt>%s</dt><dd>%s</dd></dl></article>'
+                               % (esc(self.names[w]), self.names[w], self.text("q").replace("{0}", self.t["s%d" % (WHO.index(w) + 1)]), self.t["m19"], self.t[thing]) for w, _, _, _, thing in CAST)
+
+    def faces(self):
+        return "".join('<button type="button" data-who="%d" aria-pressed="false" aria-label="%s" style="--c:%s"><img src="/img/ui/yuz-%s.webp" alt="" width="144" height="144" loading="lazy"></button>' % (i, esc(self.names[w]), colour, w) for i, (w, _, _, colour, _) in enumerate(CAST))
 
     def steps(self):
-        return "".join('<div%s><h3>%s</h3><p>%s</p></div>' % (' class="on"' if i == 0 else "", self.t["k%d" % (6 + 2 * i)], self.t["k%d" % (7 + 2 * i)]) for i in range(len(STEPS)))
+        return "".join('<li><button type="button" data-step="%d"><i>%d</i><h3>%s</h3><p>%s</p><u></u></button></li>' % (i + 1, i + 1, self.t["k%d" % (6 + 2 * i)], self.t["k%d" % (7 + 2 * i)]) for i in range(STEPS))
 
-    def cards(self):
-        def size(name, effect):                             # a long name or effect is set a little smaller
-            wide = 1.7 if self.group in ("japan", "korea", "china", "taiwan") else 1
-            return (";--n:.9" if len(name) * wide > 13 else "") + ("" if len(effect) * wide <= 42 else ";--e:.9" if len(effect) * wide <= 56 else ";--e:.8")
-        return "".join('<li class="card" style="background-image:url(/img/kart/zemin-%s.webp)%s"><img src="/img/kart/%s.webp" alt="" width="340" height="335" loading="lazy" decoding="async"><b>%s</b><span>%s</span></li>'
-                       % (colour, size(name, effect), kind, name, effect) for kind, colour, name, effect in CARDS[self.code])
-
-    def acts(self):
-        return "".join('<button type="button" data-from="%s" data-to="%s"><i><i></i></i>%s</button>' % (a, b, self.t["c%d" % (i + 1)]) for i, (a, b) in enumerate(ACTS))
+    def cards(self, played):
+        wide = 1.7 if self.group in ("japan", "korea", "china", "taiwan") else 1
+        def size(name, effect):                             # a long name, a long word or a long effect is set smaller
+            n = min(1, 9.5 / (max(map(len, name.split())) * wide), 19 / (len(name) * wide)); e = min(1, 36 / (len(effect) * wide))
+            return ("" if n == 1 else ";--n:%.2f" % max(.6, n)) + ("" if e == 1 else ";--e:%.2f" % max(.78, e))
+        out = []
+        for kind, colour, name, effect in CARDS[self.code]:
+            if (kind in PLAYED) == played:
+                inside = '<img src="/img/kart/%s.webp" alt="" width="340" height="335" loading="lazy" decoding="async"><span><b>%s</b>%s</span>' % (kind, name, effect)
+                style = 'style="background-image:url(/img/ui/kart-%s.webp)%s"' % (colour, size(name, effect))
+                out.append('<li><button class="card" type="button" aria-pressed="false" data-card="%s" %s>%s</button></li>' % (kind, style, inside) if played else '<li><div class="card" %s>%s</div></li>' % (style, inside))
+        return "".join(out)
 
     def films(self):
-        return "".join('<button type="button" data-film-big="/video/cash-father-%s.mp4?v=3" class="film"><img src="/img/film-%s.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span><b>%s</b> <small dir="ltr">%d:%02d</small></span></button>'
-                       % (name, cover, self.t[title], s // 60, s % 60) for name, cover, title, s, _ in FILMS)
-
-    def shots(self):
-        return "".join('<a data-big href="%s%s.webp"><img src="%s%s.webp" alt="%s" width="800" height="450" loading="lazy" decoding="async"></a>'
-                       % (self.pic, n, self.pic, n + ("" if n in ("gece", "adlar") else "-k"), esc(self.t[title])) for n, title in SHOTS)
+        return "".join('<button class="key black" type="button" data-film="/video/cash-father-%s.mp4?v=3" data-cover="/img/film-%s.webp">%s <small dir="ltr">%d:%02d</small></button>' % (name, cover, self.t[title], s // 60, s % 60) for name, cover, title, s, _ in FILMS)
 
     def questions(self):
         return [(self.t["k%d" % (24 + 2 * i)], self.t["k%d" % (25 + 2 * i)]) for i in range(4)]
 
     def faq(self):
-        return "".join('<details%s><summary>%s</summary><p>%s</p></details>' % (" open" if i == 0 else "", q, a) for i, (q, a) in enumerate(self.questions()))
+        return "\n      ".join('<details name="faq"%s><summary>%s</summary><p>%s</p></details>' % (" open" if i == 0 else "", q, a) for i, (q, a) in enumerate(self.questions()))
 
     # ---------- the head ----------
     def title(self):
@@ -231,8 +239,6 @@ class Page:
             style = ""
         def longest(key):
             return max(len(re.sub(r"[\u0300-\u036f\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]", "", part)) for part in self.t[key].split("<br>")) * WIDE[self.group]
-        if self.page == "home" and longest("h1") > LINE:
-            style += ".hero h1{--fit:%.2f}" % max(.5, LINE / longest("h1"))
         if self.page == "play" and longest("o20") > WINNER:
             style += "#son{--fit:%.2f}" % max(.4, WINNER / longest("o20"))
         return out, ("\n<style>%s</style>" % style if style else "")
@@ -265,7 +271,7 @@ class Page:
     def head(self, extra=""):
         fonts, style = self.fonts()
         image = SITE + ("/basin/cash-father-key-art.jpg?v=3" if self.page == "press" else "/img/paylasim.jpg?v=3")
-        out = ['<!DOCTYPE html>', '<html lang="%s" dir="%s">' % (self.lang, self.dir), '<head>', '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">']
+        out = ['<!DOCTYPE html>', '<html lang="%s" dir="%s">' % (self.lang, self.dir), '<head>', '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">']
         if self.page == "home" and not self.folder:
             out.append("<script>%s</script>" % forward("", True))
         out += ['<title>%s</title>' % esc(self.title()), '<meta name="description" content="%s">' % esc(self.description()), '<link rel="canonical" href="%s">' % self.url, self.alternates(),
@@ -277,30 +283,33 @@ class Page:
         if self.page == "home":
             out += ['<meta property="og:video" content="%s/video/cash-father-trailer.mp4">' % SITE, '<meta property="og:video:type" content="video/mp4">',
                     '<meta property="og:video:width" content="1920">', '<meta property="og:video:height" content="1080">']
+        if self.page == "home":                             # the first picture of the table, by day or by night, is asked for at once
+            out.append("<script>(function(){var n,l=document.createElement('link');try{n=localStorage.night==='1'}catch(e){}l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/img/masa/'+(n?'g-':'')+'hub.webp';document.head.append(l)})()</script>")
         out += ['<meta name="twitter:card" content="summary_large_image">', '<meta name="theme-color" content="%s">' % DAY,
                 "<script>try{if(localStorage.night==='1'){document.documentElement.classList.add('night');document.querySelector('[name=theme-color]').content='%s'}}catch(e){}</script>" % NIGHT,
                 '<link rel="icon" href="/img/favicon.png?v=2">', '<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">', fonts]
         out.append(extra if extra else '<link rel="stylesheet" href="/styles.css?v=%s">' % VERSION)
+        if self.page == "home":
+            out.append('<noscript><link rel="stylesheet" href="/noscript.css?v=%s"></noscript>' % VERSION)
         return "\n".join(out) + style + '\n<script type="application/ld+json">%s</script>\n</head>\n' % self.data()
 
     # ---------- the bar and the foot ----------
     def languages(self):
         links = "".join('<a href="/%s%s" lang="%s" hreflang="%s" data-lang="%s"%s>%s</a>' % (l[1] + "/" if l[1] else "", self.path, l[2], l[2], l[0], ' aria-current="true"' if l[0] == self.code else "", l[5]) for l in HAVE)
-        return '<details class="langs"><summary aria-label="%s: %s">%s<span>%s</span></summary><div class="langs-list">%s</div></details>' % (esc(self.t["a12"]), esc(self.own), ICONS["globe"], self.short, links)
+        return '<details class="langs"><summary class="round" aria-label="%s: %s">%s<span>%s</span></summary><div class="langs-list">%s</div></details>' % (esc(self.t["a12"]), esc(self.own), ICONS["globe"], self.short, links)
 
     def bar(self):
         t, h = self.t, self.home
         top = "" if self.page == "home" else h
-        links = [(top + "#watch", t["k2"]), (top + "#how", t["k1"]), (top + "#cards", self.names["cards"]), (top + "#news" if self.page == "home" else h + "updates/", t["k3"]), (top + "#help", t["a8"])]
-        nav = "".join('<a href="%s"%s>%s</a>' % (a, ' class="on"' if self.page == "updates" and a.endswith("updates/") else "", w) for a, w in links)
-        return ('<header class="bar"><div class="w">\n  <a class="brand" href="%s" dir="ltr"><img src="/img/favicon.png?v=2" alt="" width="44" height="44">CASH FATHER</a>\n  <nav class="links"%s>%s</nav>\n  %s\n'
-                '  <button class="round" id="light" type="button" aria-label="%s">%s%s</button>\n  <a class="btn btn-red" href="%splay/" aria-label="%s"><span class="long">%s</span><span class="short">%s</span></a>\n</div></header>\n'
-                % (top or "#top", ' style="--l:.92"' if self.code in TIGHT else "", nav, self.languages(), esc(t["h29"]), ICONS["moon"], ICONS["sun"], h, esc(t["h3"]), t["h3"], t["a1"] if len(t["a1"]) < 6 else ICONS["play"]))   # a phone has room for a short word only
+        nav = "".join('<a href="%s#%s"%s%s><img src="/img/ui/i-%s.webp" alt="" width="200" height="200">%s</a>' % (top, i, ' data-go="%s"' % i if not top else "", ' aria-current="true"' if self.page == "updates" and i == "news" else "", icon, self.place(key)) for i, key, icon, _, _, _ in PLACES)
+        return ('<header class="bar">\n  <a class="brand" href="%s"%s><img src="/img/logo.webp?v=2" alt="CASH FATHER" width="560" height="586"></a>\n  <nav aria-label="%s">%s</nav>\n  %s\n'
+                '  <button class="round" id="light" type="button" aria-label="%s"><img class="moon" src="/img/ui/i-ay.webp" alt="" width="200" height="200"><img class="sun" src="/img/ui/i-gunes.webp" alt="" width="200" height="200"></button>\n  <a class="key red" href="%s#watch"%s>%s</a>\n</header>\n'
+                % (h, " data-home" if not top else "", esc(t["a11"]), nav, self.languages(), esc(t["h29"]), top, ' data-watch="0"' if not top else "", t["p8"]))
 
     def foot(self):
         t, h = self.t, self.home
         links = "".join('<a href="%s%s/">%s</a>' % (h, p, t[k]) for p, k in (("updates", "t3"), ("press", "t2"), ("privacy", "t4")) if p != self.page)
-        return '<footer class="foot"><div class="w"><span dir="ltr">© 2026 GAGARA GOGO Interactive</span>%s<a href="%s" target="_blank" rel="noopener" lang="en">Discord</a></div></footer>' % (links, DISCORD)
+        return '<footer class="foot"><span dir="ltr">© 2026 GAGARA GOGO Interactive</span>%s<a href="%s" target="_blank" rel="noopener" lang="en">Discord</a></footer>' % (links, DISCORD)
 
     def build(self):
         template = read(os.path.join(K, "sablon", self.page + ".html"))
@@ -308,8 +317,10 @@ class Page:
             style, rest = template.split("<!--/style-->")
             page = self.head(self.fill(style).strip()) + self.fill(rest)
         else:
+            home = self.page == "home"
             main, _, after = template.partition("</main>")
-            page = self.head() + "<body>\n\n" + self.bar() + "\n" + self.fill(main) + "</main>\n\n" + self.foot() + "\n" + self.fill(after).strip() + '\n<script src="/main.js?v=%s"></script>\n</body>\n</html>\n' % VERSION
+            page = (self.head() + '<body class="%s">\n\n' % ("table" if home else "sheet") + self.bar() + "\n" + self.fill(main) + "</main>\n" + ("" if home else "\n" + self.foot() + "\n") + self.fill(after).strip()
+                    + "".join('\n<script src="/%s.js?v=%s"></script>' % (js, VERSION) for js in (("main", "table") if home else ("main",))) + "\n</body>\n</html>\n")
         write(self.home[1:] + self.path + "index.html", page)
 
 

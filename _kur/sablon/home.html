@@ -1,80 +1,81 @@
-<main id="top">
-  <div class="hero">
-    <div class="flight">
-      <img src="/img/ucus.webp" alt="" width="1920" height="1080" fetchpriority="high">
-      <video data-film="/video/ucus.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-    </div>
-    <div class="w hero-text">
-      <h1>{{h1}}</h1>
-      <p>{{h2}}</p>
-      <div class="cta">
-        <button class="btn btn-gold" type="button" data-play="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>{{h4}}</button>
-        <a class="btn btn-red" href="{{home}}play/">{{h3}}</a>
-        <span class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-9.96 9.13l5.36 2.22a2.8 2.8 0 0 1 1.6-.5h.16l2.39-3.46v-.05a3.79 3.79 0 1 1 3.79 3.79h-.09l-3.4 2.43v.13a2.84 2.84 0 0 1-5.63.53L2.4 14.66A10 10 0 1 0 12 2zm-4.7 15.17l-1.23-.51a2.13 2.13 0 1 0 1.17-2.9l1.27.53a1.57 1.57 0 1 1-1.2 2.88zm9.47-7.8a2.53 2.53 0 1 0-2.52 2.52 2.53 2.53 0 0 0 2.52-2.52zm-4.42 0a1.9 1.9 0 1 1 1.9 1.9 1.9 1.9 0 0 1-1.9-1.9z"/></svg>{{h5}}</span>
-      </div>
-      <div class="acts">{{acts}}</div>
-    </div>
+<div class="stage"><div class="frame" id="frame"><div class="reel" id="reel"></div>{{places}}<button class="pin up red" type="button" data-watch="0" data-x=".805" style="left:80.5%;top:33%"><img src="/img/ui/i-oynat.webp" alt="" width="200" height="200" class="white">{{h13}}</button>{{people}}</div></div>
+<div class="cloud" id="cloud"></div>
+
+<main>
+  <div class="title" id="title">
+    <h1 data-text="{{h1text}}"><span class="gild">{{h1}}</span></h1>
+    <p>{{m3}}</p>
+    <div><button class="key" type="button" id="roll"><img src="/img/ui/i-zarlar.webp" alt="" width="200" height="200">{{w:roll}}</button><a class="key black" href="{{home}}play/">{{h3}}</a></div>
   </div>
+  <p class="hint" aria-hidden="true">{{m4}}</p>
 
-  <section id="watch"><div class="w">
-    <h2>{{k21}}</h2>
-    <p class="lead">{{k27}}</p>
-    <div class="films">{{films}}</div>
-    <div class="shots">{{shots}}</div>
-  </div></section>
-
-  <section id="how"><div class="w">
-    <h2>{{k4}}</h2>
-    <p class="lead">{{k5}}</p>
-    <div class="tour">
-      <div class="map">
-        <img src="/img/sahne/{{scenes}}masa-gunduz.webp" srcset="/img/sahne/{{scenes}}masa-gunduz-k.webp 1280w, /img/sahne/{{scenes}}masa-gunduz.webp 2560w" sizes="(max-width: 900px) 100vw, 820px" alt="{{i6}}" width="2560" height="1440" loading="lazy" decoding="async">
-        <img class="dark" data-dark="/img/sahne/{{scenes}}masa-gece-k.webp" alt="">
-        <div class="pins" dir="ltr">{{pins}}</div>
-      </div>
-      <div class="step">
-        <div class="lens" aria-hidden="true" style="--day:url(/img/sahne/{{scenes}}masa-gunduz.webp);--eve:url(/img/sahne/{{scenes}}masa-gece.webp)"><i></i><i class="dark"></i></div>
-        <div class="step-texts" aria-live="polite">{{steps}}</div>
-        <div class="step-keys"><b dir="ltr"></b><button class="round arrow" type="button" aria-label="{{a15}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button><button class="round arrow gold-key" type="button" aria-label="{{a16}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button></div>
-      </div>
+  <section class="window" id="how">
+    <div class="ribbon"><h2 class="gild">{{k4}}</h2></div>
+    <div class="pane">
+      <p>{{m6}}</p>
+      <div class="keys"><button class="key" type="button" data-step="1">{{m7}}</button></div>
+      <ol class="steps">{{steps}}</ol>
     </div>
-  </div></section>
+  </section>
 
-  <section id="cards" class="dusk"><div class="w">
-    <div class="row"><div><h2>{{h21}}</h2><p class="lead">{{k20}}</p></div><button class="round arrow" type="button" aria-label="{{a15}}" data-cards="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button><button class="round arrow" type="button" aria-label="{{a16}}" data-cards="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button></div>
-    <ul class="cards">{{cards}}</ul>
-  </div></section>
-
-  <div class="eve night">
-  <section id="characters"><div class="w">
-    <h2>{{h6}}</h2>
-    <div class="cast" role="group" aria-label="{{h6}}"><p class="says" aria-live="polite"></p>{{pick}}</div>
-  </div></section>
-
-  <section id="news"><div class="w">
-    <div class="row news-row"><div><h2>{{k3}}</h2></div><a class="more" href="{{home}}updates/">{{h34}}</a></div>
-    <div class="news">
-      <a href="{{home}}updates/#2026-12-26"><img src="/img/notlar/{{scenes}}2026-12-26-dozer.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><time datetime="2026-12-26">{{dt:26}}</time><b>{{n0}}</b></a>
-      <a href="{{home}}updates/#2026-12-24"><img src="/img/notlar/2026-12-24-vuruslar.webp" alt="" width="1600" height="909" loading="lazy" decoding="async"><time datetime="2026-12-24">{{dt:24}}</time><b>{{h32}}</b></a>
-      <a href="{{home}}updates/#2026-12-14"><img src="/img/notlar/2026-12-14-karakterler.webp" alt="" width="1600" height="640" loading="lazy" decoding="async"><time datetime="2026-12-14">{{dt:14}}</time><b>{{w0}}</b></a>
+  <section class="window" id="characters">
+    <div class="ribbon"><h2 class="gild" data-all="{{m1}}">{{m1}}</h2></div>
+    <div class="pane">
+      <p class="ask">{{m4}}</p>
+      {{persons}}
+      <div class="faces">{{faces}}</div>
+      <div class="keys walk"><button class="round" type="button" data-walk="-1" aria-label="{{a15}}"><img src="/img/ui/i-sol.webp" alt="" width="200" height="200"></button><button class="key black" type="button" data-all>{{m28}}</button><button class="round" type="button" data-walk="1" aria-label="{{a16}}"><img src="/img/ui/i-sag.webp" alt="" width="200" height="200"></button></div>
     </div>
-  </div></section>
+  </section>
 
-  <section id="help"><div class="w last">
-    <div><h2>{{k23}}</h2><div class="faq">{{faq}}</div></div>
-    <div class="join">
-      <img src="/img/kisi/necdet.webp" alt="" width="411" height="760" loading="lazy" decoding="async">
-      <h2>{{h35}}</h2>
-      <p>{{k32}}</p>
-      <a class="btn btn-gold"{{size}} href="https://discord.gg/yehFuUEX46" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.1 14.1 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.1.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.946 2.418-2.157 2.418z"/></svg>{{h37}}</a>
-      <a class="mail" href="mailto:destek@cashfather.games">destek@cashfather.games</a>
+  <section class="window" id="cards">
+    <div class="ribbon"><h2 class="gild">{{h21}}</h2></div>
+    <div class="pane">
+      <p>{{m8}}</p>
+      <ul class="deck">{{played}}</ul>
+      <h3 class="mid">{{m9}}</h3>
+      <ul class="deck">{{cards}}</ul>
     </div>
-  </div></section>
-  </div>
+  </section>
+
+  <section class="window" id="news">
+    <div class="ribbon"><h2 class="gild">{{k3}}</h2></div>
+    <div class="pane">
+      <ul class="news">
+        <li><a href="{{home}}updates/#2026-12-26"><img data-src="/img/notlar/{{scenes}}2026-12-26-dozer.webp" alt="" width="1280" height="720"><time datetime="2026-12-26">{{dt:26}}</time><h3>{{n0}}</h3></a><p>{{n1}}</p></li>
+        <li><a href="{{home}}updates/#2026-12-24"><img data-src="/img/notlar/2026-12-24-vuruslar.webp" alt="" width="1600" height="909"><time datetime="2026-12-24">{{dt:24}}</time><h3>{{h32}}</h3></a><p>{{v0}}</p></li>
+        <li><a href="{{home}}updates/#2026-12-14"><img data-src="/img/notlar/2026-12-14-karakterler.webp" alt="" width="1600" height="640"><time datetime="2026-12-14">{{dt:14}}</time><h3>{{w0}}</h3></a><p>{{w1}}</p></li>
+      </ul>
+      <div class="keys"><a class="key" href="{{home}}updates/">{{h34}}</a></div>
+    </div>
+  </section>
+
+  <section class="window" id="help">
+    <div class="ribbon"><h2 class="gild">{{m2}}</h2></div>
+    <div class="pane">
+      <p>{{m10}}</p>
+      {{faq}}
+      <div class="keys"><a class="key black" href="{{home}}play/">{{h3}}</a></div>
+      <p class="small"><a href="mailto:destek@cashfather.games">destek@cashfather.games</a><br><a href="{{home}}updates/">{{t3}}</a> · <a href="{{home}}press/">{{t2}}</a> · <a href="{{home}}privacy/">{{t4}}</a><br><span dir="ltr">© 2026 GAGARA GOGO Interactive</span></p>
+    </div>
+  </section>
+
+  <section class="window left" id="discord">
+    <div class="ribbon"><h2 class="gild">{{m11}}</h2></div>
+    <div class="pane">
+      <p>{{m12}}</p>
+      <ul class="stops">
+        <li><img src="/img/ui/i-kisiler.webp" alt="" width="200" height="200"><div><h3>{{m13}}</h3><p>{{m14}}</p></div></li>
+        <li><img src="/img/ui/i-ekran.webp" alt="" width="200" height="200"><div><h3>{{m15}}</h3><p>{{m16}}</p></div></li>
+        <li><img src="/img/ui/i-ampul.webp" alt="" width="200" height="200"><div><h3>{{m17}}</h3><p>{{m18}}</p></div></li>
+      </ul>
+      <div class="keys"><a class="key" href="https://discord.gg/yehFuUEX46" target="_blank" rel="noopener">{{h37}}</a></div>
+    </div>
+  </section>
+
+  <button class="key black" type="button" id="back" data-home>{{o11}}</button>
+  <div class="dice" id="dice" data-text="{{m29}}" aria-live="polite"><div aria-hidden="true"></div><p></p></div>
 </main>
+<footer class="line"><span>{{m5}}</span><span>{{p12}}</span><a href="{{home}}press/">{{t2}}</a><a href="{{home}}privacy/">{{t4}}</a></footer>
 
-<div class="light" hidden role="dialog" aria-modal="true" aria-label="{{k21}}">
-  <img alt=""><video controls playsinline preload="none" hidden></video>
-  <button class="round arrow prev" type="button" aria-label="{{a15}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button><button class="round arrow next" type="button" aria-label="{{a16}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
-  <button class="round close" type="button" aria-label="{{a14}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button>
-</div>
+<dialog class="films" id="films" aria-label="{{k2}}"><video controls playsinline preload="none"></video><div>{{films}}<button class="key red" type="button" data-close>{{a14}}</button></div></dialog>
